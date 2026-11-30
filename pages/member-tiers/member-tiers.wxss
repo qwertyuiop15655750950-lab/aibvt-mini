@@ -1,0 +1,20 @@
+page{background:#F7F7F9}
+.membership-page .page-hero{margin:28rpx 32rpx 12rpx;padding:44rpx 36rpx;border-radius:32rpx}
+.membership-page .page-hero .h1{font-size:54rpx}
+.membership-page .page-hero .p{font-size:28rpx;line-height:1.8}
+.membership-page .st-card{padding:36rpx;margin-top:28rpx;border-radius:30rpx}
+.membership-page .st-title{font-size:38rpx;line-height:1.45}
+.membership-page .st-sub{font-size:28rpx;line-height:1.85}
+.membership-page .membership-card .st-title{font-size:52rpx;font-weight:800;letter-spacing:1rpx}
+.membership-page .membership-card .st-head{margin-bottom:28rpx}
+.membership-page .st-btn{height:100rpx;font-size:30rpx;border-radius:22rpx}
+.membership-page .tier{font-size:25rpx;padding:8rpx 18rpx}
+.membership-blue{border-top:6rpx solid #4a83e8;background:linear-gradient(160deg,#f1f6ff,#fff 46%)}
+.membership-yellow{border-top:6rpx solid #d5a13b;background:linear-gradient(160deg,#fff8e7,#fff 46%)}
+.membership-red{border-top:6rpx solid #ed5570;background:linear-gradient(160deg,#fff1f4,#fff 46%)}
+.membership-page .foot-note{font-size:25rpx;line-height:1.8}
+
+.membership-navbar{position:relative}
+.membership-back{position:absolute;left:20rpx;top:50%;transform:translateY(-50%);height:76rpx;min-width:124rpx;margin:0;padding:0 12rpx;display:flex;align-items:center;justify-content:center;gap:12rpx;background:transparent;color:#202027;font-size:28rpx;font-weight:500;line-height:1;border:0;border-radius:18rpx;box-sizing:border-box}
+.membership-back::after{border:0}
+.membership-back-arrow{width:18rpx;height:18rpx;border-left:4rpx solid #202027;border-bottom:4rpx solid #202027;transform:rotate(45deg)}

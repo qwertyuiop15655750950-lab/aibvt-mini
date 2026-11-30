@@ -1,0 +1,25 @@
+<view class="page-hero"><view class="h1">注册 · 第 {{step}} / 4 步</view></view>
+<view class="wrap">
+  <view wx:if="{{!ready}}" class="step"><view>请从「我的」重新授权微信登录。</view><button bindtap="cancel">返回</button></view>
+  <view wx:elif="{{step === 2}}" class="step">
+    <view class="h3">选择身份</view>
+    <button wx:for="{{identities}}" wx:key="key" data-key="{{item.key}}" bindtap="choose">{{identity === item.key ? '✓ ' : ''}}{{item.label}}</button>
+    <button class="submit" bindtap="next" disabled="{{!identity}}">下一步</button>
+  </view>
+  <view wx:elif="{{step === 3}}" class="step">
+    <view class="h3">填写信息</view>
+    <input value="{{nickname}}" maxlength="30" placeholder="昵称（必填）" bindinput="nickname" />
+    <input value="{{city}}" maxlength="50" placeholder="所在城市（必填）" bindinput="city" />
+    <button class="submit" bindtap="next" disabled="{{!nickname || !city}}">下一步</button>
+    <button bindtap="back">上一步</button>
+  </view>
+  <view wx:else class="step">
+    <view class="h3">用户说明与电子确认</view>
+    <text class="p" selectable>{{notice}}</text>
+    <checkbox-group bindchange="consent"><label><checkbox value="agree" checked="{{agreed}}" disabled="{{busy}}" />我已阅读并同意以上说明，授权电子确认</label></checkbox-group>
+    <view wx:if="{{error}}">{{error}}</view>
+    <button class="submit" bindtap="finish" loading="{{busy}}" disabled="{{!agreed || busy}}">同意并完成注册</button>
+    <button bindtap="back" disabled="{{busy}}">上一步</button>
+    <button bindtap="cancel" disabled="{{busy}}">不同意，退出注册</button>
+  </view>
+</view>

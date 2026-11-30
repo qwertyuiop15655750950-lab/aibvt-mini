@@ -1,0 +1,43 @@
+<view class="tw109 tw217 tw115 tw16 tw129">
+  <view class="tw168 tw199 tw220 tw17 tw24 tw28 stitch-header">
+    <view class="tw80 tw152 tw40 tw87 tw91">
+      <navigator class="tw215 tw80 tw84 tw87 tw190" open-type="navigateBack" url="/pages/teacher/teacher">返回</navigator>
+      <view class="tw51 tw196 tw190">编辑课程</view><view class="tw215"></view>
+    </view>
+  </view>
+  <view class="tw152 tw142 tw40 tw42 tw56">
+    <view wx:if="{{error}}" class="tw186">{{error}}</view>
+    <view wx:if="{{message}}" class="tw189">{{message}}</view>
+    <view wx:if="{{busy && !loaded}}">正在读取…</view>
+    <button wx:if="{{!loaded && error}}" bindtap="load">重试</button>
+    <block wx:if="{{loaded && editable}}">
+      <view class="tw17 tw163 tw122 tw40 tw42 tw58">
+        <view class="tw197">课程信息</view>
+        <input class="tw106 tw149 tw163 tw16" placeholder="课程标题" maxlength="120" value="{{title}}" data-key="title" bindinput="input" />
+        <textarea class="tw123 tw163 tw16 tw217" placeholder="课程简介" maxlength="2500" value="{{summary}}" data-key="summary" bindinput="input" />
+        <picker range="{{categories}}" range-key="name" value="{{categoryIndex}}" data-key="categoryIndex" bindchange="pick">
+          <view class="tw123 tw163 tw16">{{categories[categoryIndex].name || '暂无课程分类，请联系管理员'}}</view>
+        </picker>
+        <button class="tw13 tw187 tw163" disabled="{{busy || uploading}}" bindtap="save">保存草稿</button>
+      </view>
+      <view class="tw17 tw163 tw122 tw40 tw42 tw58">
+        <view class="tw197">上传视频</view>
+        <input class="tw106 tw149 tw163 tw16" placeholder="视频标题" maxlength="120" value="{{videoTitle}}" data-key="videoTitle" bindinput="input" disabled="{{uploading || received > 0}}" />
+        <view class="tw179 tw191">MP4 / WebM，单个不超过 2GB。网络中断后，在当前页面重试可续传。</view>
+        <button bindtap="chooseVideo" disabled="{{uploading}}">{{selected ? '重新选择视频' : '选择视频'}}</button>
+        <progress wx:if="{{selected || received}}" percent="{{received}}" show-info />
+        <button wx:if="{{selected}}" bindtap="uploadVideo" disabled="{{busy || uploading}}" loading="{{uploading}}">上传 / 重试</button>
+      </view>
+      <view class="tw17 tw163 tw122 tw40 tw42 tw58">
+        <view class="tw197">关联课时</view>
+        <view wx:for="{{lessons}}" wx:key="id" class="tw179">{{item.order}}. {{item.title}}</view>
+        <input class="tw106 tw149 tw163 tw16" placeholder="课时标题" maxlength="120" value="{{lessonTitle}}" data-key="lessonTitle" bindinput="input" />
+        <picker range="{{videos}}" range-key="title" value="{{videoIndex}}" data-key="videoIndex" bindchange="pick">
+          <view class="tw123 tw163 tw16">{{videos[videoIndex].title || '暂无未关联视频'}}</view>
+        </picker>
+        <button bindtap="attach" disabled="{{busy || uploading || !id || !videos.length}}">关联视频并保存课时</button>
+      </view>
+      <button class="tw13 tw187 tw163" disabled="{{busy || uploading || !lessons.length}}" bindtap="submit">提交审核</button>
+    </block>
+  </view>
+</view>

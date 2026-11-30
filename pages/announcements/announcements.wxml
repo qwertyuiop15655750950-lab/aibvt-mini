@@ -1,0 +1,23 @@
+<view class="page-hero">
+  <view class="h1">公告中心</view>
+  <view class="p">
+    <view class="sub-line">小红书官方新闻、公告与政策统一收集整理。</view>
+    <view class="sub-line">正式公告的标题与来源以官方原文为准。</view>
+    <view class="sub-line">每天更新，重要变化第一时间同步。</view>
+  </view>
+</view>
+
+<view class="wrap">
+  <view wx:if="{{loading}}" class="empty">公告加载中…</view>
+  <view wx:elif="{{error}}" class="error">{{error}}<button bindtap="retry">重新加载</button></view>
+  <view wx:elif="{{!items.length}}" class="empty">暂无已发布公告</view>
+  <view wx:else class="notice-list">
+    <view class="notice" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail" hover-class="notice-press">
+      <view class="tag{{item.black}}">{{item.cat}}</view>
+      <view class="n-title">{{item.title}}</view>
+      <view class="n-src">{{item.src}}</view>
+      <view class="n-arrow">›</view>
+    </view>
+  </view>
+  <button wx:if="{{more && !loading && !error}}" bindtap="next">加载更多</button>
+</view>

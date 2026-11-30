@@ -1,0 +1,88 @@
+<view class="tw109 tw217 tw103 tw115 tw16 tw40 tw42 tw130">
+  <view class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header">
+    <view class="tw80 tw152 tw40 tw87 tw91">
+      <navigator class="tw215 tw80 tw0 tw84 tw87 tw92 tw190" url="/pages/roles/roles"><text class="tw99 tw175 stitch-symbol">arrow_back_ios_new</text></navigator>
+      <view class="tw51 tw196 tw190">身份申请</view>
+      <view class="tw49 tw185 tw191">资料仅用于审核</view>
+    </view>
+  </view>
+
+  <form bindsubmit="submit">
+    <view class="tw152 tw142 tw40 tw42 tw56">
+      <view class="tw17 tw23 tw28 tw163 tw122 tw40 tw42 tw57">
+        <view class="tw61 tw64 tw55 tw180">
+          <view class="tw40 tw42 tw53"><view class="tw68 tw161 tw6"></view><view class="tw49 tw185 tw188">1.选身份</view></view>
+          <view class="tw40 tw42 tw53"><view class="tw68 tw161 tw6"></view><view class="tw49 tw185 tw190">2.填资料</view></view>
+          <view class="tw40 tw42 tw53"><view class="tw68 tw161 tw6"></view><view class="tw49 tw185 tw190">3.传材料</view></view>
+          <view class="tw40 tw42 tw53"><view class="tw68 tw161 tw6"></view><view class="tw49 tw185 tw190">4.提交</view></view>
+        </view>
+        <view class="tw61 tw63 tw58 tw144 tw30 tw28">
+          <button class="tw105 tw160 tw49 tw184 {{type==='creator'?'tw14 tw188':'tw17 tw191'}}" bindtap="pickType" data-type="creator">老师申请</button>
+          <button class="tw105 tw160 tw49 tw184 {{type==='merchant'?'tw14 tw188':'tw17 tw191'}}" bindtap="pickType" data-type="merchant">企业申请</button>
+          <button class="tw105 tw160 tw49 tw184 {{type==='agent'?'tw14 tw188':'tw17 tw191'}}" bindtap="pickType" data-type="agent">代理商</button>
+        </view>
+      </view>
+
+      <view class="tw17 tw23 tw28 tw163 tw122 tw40 tw42 tw57">
+        <view class="tw51 tw197 tw190">{{type==='creator'?'老师基本资料与教学证明':type==='merchant'?'企业主体与认证材料':'区域代理商申请材料'}}</view>
+
+        <view wx:if="{{type!=='creator'}}" class="tw40 tw42 tw53">
+          <view class="tw49 tw184 tw190">{{type==='merchant'?'企业名称':'申请主体名称'}}</view>
+          <input name="businessName" class="tw106 tw149 tw163 tw23 tw28 tw179" placeholder="请输入营业执照全称"/>
+        </view>
+        <view wx:if="{{type!=='creator'}}" class="tw40 tw42 tw53">
+          <view class="tw49 tw184 tw190">统一社会信用代码</view>
+          <input name="businessLicenseNo" class="tw106 tw149 tw163 tw23 tw28 tw179" maxlength="100" placeholder="请输入营业执照上的统一社会信用代码"/>
+        </view>
+
+        <view class="tw40 tw42 tw53">
+          <view class="tw49 tw184 tw190">{{type==='agent'?'负责人姓名':'真实姓名'}}</view>
+          <input name="realName" class="tw106 tw149 tw163 tw23 tw28 tw179" maxlength="100" placeholder="请输入证件上的姓名"/>
+        </view>
+        <view class="tw40 tw42 tw53">
+          <view class="tw49 tw184 tw190">联系手机号</view>
+          <input name="phone" type="number" maxlength="11" class="tw106 tw149 tw163 tw23 tw28 tw179 tw169" placeholder="请输入11位手机号"/>
+        </view>
+        <view class="tw40 tw42 tw53">
+          <view class="tw49 tw184 tw190">身份证号</view>
+          <input name="idCardNo" maxlength="18" class="tw106 tw149 tw163 tw23 tw28 tw179" placeholder="仅用于实名认证审核"/>
+        </view>
+
+        <view wx:if="{{type==='creator'}}" class="tw40 tw42 tw53">
+          <view class="tw49 tw184 tw190">所在学校</view>
+          <input name="school" class="tw106 tw149 tw163 tw23 tw28 tw179" maxlength="200" placeholder="请输入学校全称"/>
+        </view>
+        <view wx:if="{{type==='creator'}}" class="tw40 tw42 tw53">
+          <view class="tw49 tw184 tw190">学号（选填）</view>
+          <input name="studentId" class="tw106 tw149 tw163 tw23 tw28 tw179" maxlength="100" placeholder="可不填写"/>
+        </view>
+      </view>
+
+      <view class="tw17 tw23 tw28 tw163 tw122 tw40 tw42 tw57">
+        <view class="tw51 tw197 tw190">上传审核材料</view>
+        <view wx:for="{{fields}}" wx:key="key" class="tw123 tw163 tw23 tw27 tw29 tw16 tw40 tw87 tw91">
+          <view>
+            <view class="tw49 tw184 tw190">{{item.label}}</view>
+            <view class="tw49 tw185 {{item.ready?'tw189':'tw191'}}">{{item.ready?'已选择，可重新上传':'JPG、PNG 或 WebP，不超过 5 MB'}}</view>
+          </view>
+          <button class="tw105 tw149 tw160 tw17 tw23 tw28 tw49 tw185" bindtap="choose" data-key="{{item.key}}">{{item.ready?'重新选择':'选择照片'}}</button>
+        </view>
+      </view>
+
+      <view class="tw17 tw23 tw28 tw163 tw123 tw40 tw89 tw58">
+        <text class="tw99 tw173 tw191 tw166 stitch-symbol">shield</text>
+        <view class="tw49 tw185 tw191">
+          <view>隐私说明：身份与资质材料仅用于「红薯达人」平台合规审核，加密存储且不向第三方展示。</view>
+          <checkbox-group name="consent" class="tw112"><label class="tw40 tw87 tw58"><checkbox value="yes" color="#e11d48"/><text>我确认资料真实，并同意用于身份审核</text></label></checkbox-group>
+        </view>
+      </view>
+
+      <view wx:if="{{error}}" class="tw49 tw184 tw188 tw123 tw14 tw163">{{error}}</view>
+    </view>
+
+    <view style="left:0;right:0;transform:none;width:auto;padding-left:16px;padding-right:16px;padding-bottom:calc(8px + env(safe-area-inset-bottom))" class="tw39 tw32 tw95 tw1 tw217 tw103 tw221 tw17 tw30 tw28 tw152 tw143 tw132 tw61 tw62 tw57">
+      <button class="tw106 tw163 tw23 tw28 tw190 tw49 tw183" bindtap="saveDraft">保存草稿</button>
+      <button class="tw106 tw163 tw13 tw187 tw49 tw183" form-type="submit" loading="{{busy}}" disabled="{{busy}}">{{busy?'提交中…':'提交审核'}}</button>
+    </view>
+  </form>
+</view>

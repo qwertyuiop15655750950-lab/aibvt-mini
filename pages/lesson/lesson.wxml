@@ -1,0 +1,28 @@
+<view class="tw109 tw217 tw103 tw115 tw16 tw40 tw42 tw128">
+  <view class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header"><view class="tw80 tw152 tw40 tw87 tw91"><button class="tw215 tw80 tw0 tw84 tw87 tw92 tw190" bindtap="back"><text class="tw99 tw175 stitch-symbol">arrow_back_ios_new</text></button><view class="tw51 tw197 tw190">正在学习</view><view class="tw215"></view></view></view>
+  <view wx:if="{{loading}}" class="tw152 tw142 tw180 tw191">课时加载中…</view>
+  <view wx:elif="{{error}}" class="tw152 tw142 tw180 tw191">{{error}}<button bindtap="reload">重试</button></view>
+  <block wx:elif="{{lesson}}">
+    <video wx:if="{{playbackUrl}}" class="tw217 tw5 tw9" src="{{playbackUrl}}" binderror="playbackFailed" controls="true" object-fit="contain"></video>
+    <button wx:elif="{{lesson.hasPlayback}}" bindtap="loadPlayback" loading="{{playbackLoading}}" disabled="{{playbackLoading}}">加载课程视频</button>
+    <view wx:elif="{{!playbackError}}" class="tw152 tw142 tw17 tw23 tw28 tw163 tw122 tw47 tw179 tw191">本课时暂未上传视频，请先阅读下方教学内容。</view>
+    <view wx:if="{{playbackError}}" class="tw152 tw142 tw179">{{playbackError}}</view>
+    <view class="tw152 tw142 tw40 tw42 tw56">
+      <view class="tw17 tw23 tw28 tw163 tw122 tw40 tw42 tw57"><view class="tw49 tw185 tw188">{{lesson.courseTitle}}</view><view class="tw51 tw196 tw190">{{lesson.title}}</view><view wx:if="{{lesson.content}}" class="tw47 tw179 tw190">{{lesson.content}}</view></view>
+      <view class="tw17 tw23 tw28 tw163 tw122 tw40 tw42 tw57">
+        <view class="tw40 tw87 tw91"><view class="tw51 tw197 tw190">学习笔记与进度</view><view class="tw49 tw185 tw191">账号云同步</view></view>
+        <button wx:if="{{!authenticated}}" bindtap="login">登录后同步</button>
+        <view wx:elif="{{learningLoading}}">正在同步学习状态…</view>
+        <view wx:elif="{{learningError}}">{{learningError}}<button bindtap="reload">重试同步</button></view>
+        <block wx:else>
+          <textarea class="tw217 tw123 tw163 tw16 tw23 tw28 tw179 tw190" value="{{note}}" bindinput="note" maxlength="5000" placeholder="记录本节要点"></textarea>
+          <view wx:if="{{saveError}}">{{saveError}}</view>
+          <button wx:if="{{noteConflict}}" bindtap="compareNote" disabled="{{saving}}">核对云端笔记（保留当前草稿）</button>
+          <view wx:if="{{cloudNote !== null}}">当前云端笔记：{{cloudNote || '（空）'}}</view>
+          <button bindtap="save" disabled="{{saving || noteConflict}}" class="tw106 tw163 tw13 tw187 tw49 tw183">{{cloudNote !== null ? '用当前草稿保存' : '保存笔记'}}</button>
+          <button bindtap="complete" disabled="{{saving || completed}}" class="tw106 tw163 tw17 tw23 tw28 tw190 tw49 tw183">{{completed ? '本课时已完成' : '标记本课时完成'}}</button>
+        </block>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,20 @@
+<view class="biz-page membership-payment">
+  <view class="biz-head">会员开通</view>
+  <view class="biz-copy">选择适合你的合作权益，确认开通信息后使用微信支付。</view>
+  <view class="membership-selector"><button wx:for="{{tiers}}" wx:key="id" wx:for-index="itemIndex" class="membership-option option-{{item.id}} {{index===itemIndex?'selected':''}}" data-index="{{itemIndex}}" bindtap="choose" disabled="{{busy || loading || order}}">{{item.name}}</button></view>
+  <view class="biz-card"><view class="biz-title">{{tiers[index].name}}会员权益</view><view wx:for="{{tiers[index].rights}}" wx:key="*this" class="biz-row biz-copy">{{item}}</view></view>
+  <view class="biz-card">
+    <view class="biz-title">付款确认</view>
+    <view wx:if="{{!paymentsEnabled}}" class="biz-note">微信支付尚未开通。接通平台支付服务后，可在此确认金额并付款。</view>
+    <view wx:elif="{{loading}}" class="biz-note">正在获取开通信息…</view>
+    <view class="biz-row"><view class="fee-line"><text>会员年费</text><text>{{quote ? '¥' + annualFee : '待平台核定'}}</text></view></view>
+    <view class="biz-row"><view class="fee-line"><text>会员保证金</text><text>{{quote ? '¥' + deposit : '待平台核定'}}</text></view><view class="biz-note">保证金与年费分别记录。</view></view>
+    <view wx:if="{{quote}}" class="total-line"><text>实付金额</text><text class="total-amount">¥{{total}}</text></view>
+    <block wx:if="{{quote}}"><view class="biz-label">{{quote.agreement.title}}</view><scroll-view class="payment-agreement" scroll-y><text selectable>{{quote.agreement.text}}</text></scroll-view><checkbox-group bindchange="consent"><label class="agreement-consent"><checkbox value="agree" checked="{{agreed}}" disabled="{{busy || order}}"/>我已阅读并同意上述会员开通协议</label></checkbox-group></block>
+    <view wx:if="{{error}}" class="biz-error">{{error}}</view>
+    <button class="biz-btn wechat-pay-button" bindtap="pay" disabled="{{!paymentsEnabled || !serverEnabled || !quote || !agreed || busy || loading || order}}" loading="{{busy}}">{{order ? '订单已创建，请查询支付结果' : !paymentsEnabled ? '微信支付暂未开通' : loading ? '正在核定金额' : '微信支付'}}</button>
+    <button wx:if="{{paymentsEnabled && !order}}" class="payment-refresh" bindtap="loadQuote" disabled="{{busy || loading}}">刷新开通信息</button>
+    <view class="biz-note">支付结果及会员生效状态以平台确认为准。</view>
+  </view>
+  <view class="biz-card"><view class="biz-title">支付与开通进度</view><view wx:if="{{!order}}" class="biz-empty">暂无当前支付订单</view><block wx:else><text class="biz-tag">{{order.statusLabel}}</text><button wx:if="{{order.status==='CLOSED' || order.status==='REFUNDED'}}" class="biz-btn" bindtap="newOrder" disabled="{{busy || loading}}">重新选择会员等级</button><view class="biz-note" selectable>订单编号：{{order.id}}</view><button wx:if="{{order.status==='PENDING'}}" class="biz-btn wechat-pay-button" bindtap="continuePay" disabled="{{busy}}">继续微信支付</button><button class="biz-btn" bindtap="checkStatus" disabled="{{busy}}" loading="{{busy}}">查询支付结果</button></block><view wx:if="{{message}}" class="biz-note">{{message}}</view><navigator class="biz-link" url="/pages/roles/roles">查看我的身份与权益 ›</navigator></view>
+</view>

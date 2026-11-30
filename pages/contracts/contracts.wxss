@@ -1,0 +1,19 @@
+.contracts { min-height: 100vh; background: #faf8f4; color: #272521; padding: 32rpx; box-sizing: border-box; }
+.heading { font-size: 48rpx; font-weight: 700; }
+.title { font-size: 34rpx; font-weight: 700; }
+.card { padding: 28rpx; margin-top: 24rpx; border: 1px solid #ded8d0; border-radius: 18rpx; background: white; }
+.muted, .hint, .hash { font-size: 25rpx; color: #625851; margin: 12rpx 0; }
+.link { color: #a60025; margin-top: 16rpx; }
+.records { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 24rpx; }
+.reader { height: 360rpx; background: #fbfaf7; border: 1px solid #ded8d0; border-radius: 10rpx; }
+.content { display: block; white-space: pre-wrap; word-break: break-word; padding: 20rpx; font-size: 26rpx; line-height: 1.65; }
+.evidence { padding: 20rpx 0; }
+.consent { display: flex; align-items: center; min-height: 88rpx; font-size: 26rpx; }
+.signature { display: block; width: 100%; height: 280rpx; background: white; border: 1px dashed #aa9e95; margin: 16rpx 0; }
+.small { margin: 0; font-size: 25rpx; }
+.selected { color: #a60025; border: 1px solid #a60025; }
+.sms { display: flex; align-items: center; gap: 14rpx; margin: 18rpx 0; }
+.sms input { flex: 1; min-width: 0; height: 66rpx; padding: 0 12rpx; border: 1px solid #ded8d0; border-radius: 8rpx; font-size: 25rpx; }
+.primary { background: #bf0029; color: white; }
+.hash { word-break: break-all; }
+.original { width: 100%; max-width: 640rpx; border: 1px solid #ded8d0; }

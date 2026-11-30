@@ -1,0 +1,66 @@
+<view class="tw109 tw217 tw115 tw16 tw129">
+  <view class="tw168 tw199 tw220 tw17 tw24 tw28 stitch-header">
+    <view class="tw80 tw152 tw40 tw87 tw91">
+      <navigator class="tw215 tw80 tw84 tw87 tw190" open-type="navigateBack" url="/pages/roles/roles">返回</navigator>
+      <view class="tw51 tw196 tw190">轻量审核中心</view><view class="tw215"></view>
+    </view>
+  </view>
+  <view class="tw152 tw142 tw40 tw42 tw56"><navigator wx:if="{{features.trainingAdmin}}" class="tw188 tw143" url="/pages/business/business?mode=trainingAdmin">培训名单与批量开通 ›</navigator><navigator wx:if="{{features.subsidies}}" class="tw188 tw143" url="/pages/business/business?mode=subsidies">培训补贴台账 ›</navigator><navigator wx:if="{{features.settlements}}" class="tw188 tw143" url="/pages/business/business?mode=settlements">月度对账 ›</navigator><navigator wx:if="{{features.businessSettings}}" class="tw188 tw143" url="/pages/business/business?mode=businessSettings">业务与收费设置 ›</navigator>
+    <scroll-view scroll-x enable-flex class="tw40 tw58 stitch-filter">
+      <button wx:for="{{tabs}}" wx:key="id" class="tw104 tw149 tw160 tw166 {{item.id === kind ? 'tw14 tw188' : 'tw17'}}"
+        size="mini" data-kind="{{item.id}}" bindtap="tab" disabled="{{saving}}">{{item.label}}</button>
+    </scroll-view>
+    <view wx:if="{{error}}" class="tw186">{{error}}<button bindtap="load">重试</button></view>
+    <view wx:if="{{message}}" class="tw189">{{message}}</view>
+    <view wx:if="{{busy}}">正在读取…</view>
+    <view wx:if="{{!busy && !error && !items.length}}" class="tw191">暂无记录</view>
+    <view wx:if="{{playbackUrl}}" class="tw17 tw163 tw122">
+      <video class="tw217" src="{{playbackUrl}}" controls />
+      <button bindtap="closePreview">关闭预览</button>
+    </view>
+    <view wx:for="{{items}}" wx:key="id" class="tw17 tw163 tw122 tw40 tw42 tw58">
+      <view class="tw197">{{item.title || item.accountName || item.businessName || item.realName || '未填写名称'}}</view>
+      <block wx:if="{{kind === 'identity'}}">
+        <view class="tw179">{{identities[item.memberType]}} · {{item.realName}}<text wx:if="{{item.school}}"> · {{item.school}}</text></view>
+        <view class="tw40 tw43 tw58"><button wx:for="{{item.files}}" wx:for-item="material" wx:key="key" size="mini"
+          data-id="{{item.id}}" data-key="{{material.key}}" bindtap="file">{{material.label}}</button></view>
+      </block>
+      <block wx:elif="{{kind === 'application'}}">
+        <view class="tw179">{{status[item.status]}} · {{item.city}}<text wx:if="{{item.recruit}}"> · {{item.recruit.title}}</text></view>
+        <view wx:if="{{item.contact}}" class="tw179">联系信息：{{item.contact}}</view>
+        <view wx:if="{{item.accountUrl}}" class="tw179" selectable>{{item.accountUrl}}</view>
+        <view wx:if="{{item.bio}}" class="tw179">{{item.bio}}</view>
+        <view wx:if="{{item.reviewNote}}" class="tw179 tw186">{{item.reviewNote}}</view>
+      </block>
+      <block wx:elif="{{kind === 'course'}}">
+        <view class="tw179">{{item.summary}}</view>
+        <view wx:for="{{item.lessons}}" wx:for-item="lesson" wx:key="id" class="tw40 tw87 tw91 tw58">
+          <text>{{lesson.title}}</text><button wx:if="{{lesson.videoUrl}}" size="mini" data-id="{{item.id}}" data-lesson="{{lesson.id}}" bindtap="preview">预览视频</button>
+        </view>
+      </block>
+      <block wx:elif="{{kind === 'job'}}">
+        <view class="tw179">{{item.location}} · 招聘 {{item.headcount}} 人</view>
+        <view class="tw179">{{item.requirements}}</view>
+        <view class="tw179">投递方式：{{item.applyMethod}}</view>
+        <view wx:if="{{item.hourlyPay != null}}">时薪：{{item.hourlyPay}} 元/小时</view>
+        <view wx:if="{{item.monthlyPay != null}}">月薪：{{item.monthlyPay}} 元/月</view>
+      </block>
+      <block wx:elif="{{kind === 'contract'}}">
+        <view>{{status[item.status]}} · {{item.realName}} · {{item.templateVersion}}</view>
+        <view wx:if="{{item.signedAt}}" class="tw179">签署时间：{{item.signedAt}}</view>
+      </block>
+      <form wx:if="{{kind !== 'contract'}}" data-id="{{item.id}}" bindsubmit="review" class="tw40 tw42 tw58">
+        <radio-group name="decision" class="tw40 tw43 tw58">
+          <label><radio value="approved" />通过</label><label><radio value="rejected" />驳回</label>
+          <label wx:if="{{kind === 'application' || kind === 'identity'}}"><radio value="needs_info" />补资料</label>
+        </radio-group>
+        <radio-group wx:if="{{kind === 'application' && item.recruit}}" name="slot" class="tw40 tw43 tw58">
+          <label><radio value="camera" />出镜</label><label><radio value="live" />直播</label>
+          <label><radio value="note" />笔记</label><label><radio value="amateur" />素人</label>
+        </radio-group>
+        <input name="note" class="tw106 tw149 tw163 tw16" placeholder="驳回或补资料时必填" maxlength="500" />
+        <button form-type="submit" class="tw13 tw187 tw163" disabled="{{saving}}">保存审核</button>
+      </form>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,18 @@
+<view class="tw109 tw217 tw103 tw115 tw16 tw40 tw42 tw129">
+  <view class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header"><view class="tw80 tw152 tw40 tw87 tw91"><navigator class="tw215 tw80 tw0 tw84 tw87 tw92 tw190" url="/pages/mine/mine" open-type="switchTab"><text class="tw99 tw175 stitch-symbol">arrow_back_ios_new</text></navigator><view class="tw51 tw196 tw190">消息中心</view><view class="tw215"></view></view></view>
+  <scroll-view class="tw17 tw24 tw28 tw152 tw156 tw40 tw87 tw58 tw120 stitch-filter" scroll-x="true" enable-flex="true" show-scrollbar="false">
+    <button bindtap="tab" data-tab="all" class="tw104 tw149 tw160 tw49 tw185 tw166 {{tab==='all'?'tw14 tw188':'tw16 tw23 tw28 tw191'}}">全部({{items.length}})</button>
+    <button bindtap="tab" data-tab="verification" class="tw104 tw149 tw160 tw49 tw185 tw166 {{tab==='verification'?'tw14 tw188':'tw16 tw23 tw28 tw191'}}">审核通知</button>
+    <button bindtap="tab" data-tab="application" class="tw104 tw149 tw160 tw49 tw185 tw166 {{tab==='application'?'tw14 tw188':'tw16 tw23 tw28 tw191'}}">报名进度</button>
+  </scroll-view>
+  <view class="tw152 tw142 tw40 tw42 tw57">
+    <view wx:if="{{loading}}" class="tw17 tw23 tw28 tw163 tw122 tw180 tw191">消息加载中…</view>
+    <view wx:elif="{{error}}" class="tw17 tw23 tw28 tw163 tw122 tw40 tw42 tw57 tw180"><view class="tw47 tw179 tw191">{{error}}</view><button bindtap="retry" class="tw106 tw151 tw163 tw13 tw187 tw49 tw183">重新加载</button></view>
+    <view wx:elif="{{!visibleItems.length}}" class="tw17 tw23 tw28 tw163 tw122 tw180 tw191">暂无新的审核或报名进度</view>
+    <view wx:if="{{readError}}" class="tw47 tw179 tw191">{{readError}}<button bindtap="retry">刷新消息</button></view>
+    <view wx:for="{{visibleItems}}" wx:key="messageId" class="tw17 tw23 tw28 tw163 tw122 tw40 tw42 tw60" bindtap="open" data-index="{{index}}">
+      <view class="tw40 tw87 tw91"><view class="tw40 tw87 tw58"><view wx:if="{{!item.read}}" class="tw210 tw73 tw161 tw6"></view><view class="tw51 tw197 tw190">{{item.title}}</view></view><view class="tw147 tw153 tw160 tw14 tw188 tw49 tw185">{{item.read ? '已读' : '未读'}} · {{item.status}}</view></view>
+      <view class="tw47 tw179 tw191">{{item.meta}}</view>
+    </view>
+  </view>
+</view>

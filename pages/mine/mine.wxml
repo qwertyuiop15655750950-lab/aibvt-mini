@@ -1,0 +1,74 @@
+<view class="mine-page">
+  <view class="mine-header" style="padding-top:{{navTop}}px">
+    <view class="mine-nav" style="height:{{navHeight}}px">
+      <button class="mine-back" bindtap="goBack" aria-label="返回首页"><view class="back-chevron"></view><text>返回</text></button>
+      <text class="mine-nav-title">我的</text>
+    </view>
+  </view>
+  <view class="mine-content">
+    <view wx:if="{{error}}" class="notice error">{{error}}<button wx:if="{{logged}}" bindtap="refresh" class="text-button">重新加载</button></view>
+    <view class="profile-card">
+      <block wx:if="{{logged && me}}">
+        <view class="profile-top">
+          <button class="avatar-button" open-type="chooseAvatar" bindchooseavatar="chooseAvatar" disabled="{{busy}}" aria-label="更换头像">
+            <image wx:if="{{me.avatarUrl}}" class="profile-avatar" src="{{me.avatarUrl}}" mode="aspectFill"/>
+            <view wx:else class="profile-avatar avatar-placeholder">{{me.initial}}</view>
+          </button>
+          <view class="profile-info"><view class="profile-name">{{me.nickname}}</view><view class="profile-meta"><text class="identity-badge">{{me.memberLabel}}</text><text>{{me.phoneMasked || '未绑定手机号'}}</text></view></view>
+          <button class="edit-button" bindtap="toggleProfile" disabled="{{busy}}">{{editingProfile ? '收起' : '编辑'}}</button>
+        </view>
+        <button wx:if="{{avatarRetry}}" class="text-button" bindtap="retryAvatar" disabled="{{busy}}">重试上传头像</button>
+        <form wx:if="{{editingProfile}}" bindsubmit="saveNickname" class="nickname-form"><input class="mine-input" type="nickname" name="nickname" value="{{me.nickname}}" maxlength="30" placeholder="填写昵称"/><button class="small-primary" form-type="submit" disabled="{{busy}}">保存</button></form>
+        <view class="profile-stats">
+          <navigator url="/pages/courses/courses" open-type="switchTab"><view class="stat-number">{{me.completedLessons}}<text>节</text></view><view class="stat-label">完成课时</view></navigator>
+          <navigator url="/pages/messages/messages"><view class="stat-number">{{me.applicationCount}}<text>条</text></view><view class="stat-label">报名记录</view></navigator>
+          <navigator url="/pages/messages/messages"><view class="stat-number stat-accent">{{me.pendingCount}}<text>项</text></view><view class="stat-label">审核中</view></navigator>
+        </view>
+      </block>
+      <view wx:elif="{{logged && loading}}" class="empty-state">正在读取个人资料…</view>
+      <view wx:elif="{{logged}}" class="empty-state">个人资料暂未加载<button class="text-button" bindtap="refresh">重新加载</button></view>
+      <block wx:else>
+        <view class="profile-top"><view class="profile-avatar avatar-placeholder"><text class="stitch-symbol">person</text></view><view class="profile-info"><view class="profile-name">你好，校园创作者</view><view class="profile-subtitle">登录，记录你的每一步成长</view></view></view>
+        <button class="primary-button login-button" open-type="getPhoneNumber" bindgetphonenumber="wechatLogin" disabled="{{busy}}" loading="{{busy}}">微信手机号快捷登录</button>
+        <button class="text-button sms-toggle" bindtap="toggleSms" disabled="{{busy}}">{{showSms ? '收起短信登录' : '使用短信验证码登录'}}</button>
+        <view wx:if="{{showSms}}" class="sms-form"><input class="mine-input" type="number" maxlength="11" value="{{phone}}" bindinput="onPhone" placeholder="手机号码"/><view class="code-row"><input class="mine-input" type="number" maxlength="6" value="{{code}}" bindinput="onCode" placeholder="六位验证码"/><button class="code-button" bindtap="sendCode" disabled="{{count > 0 || smsSending || busy}}" loading="{{smsSending}}">{{count > 0 ? count + '秒后重发' : '获取验证码'}}</button></view><view wx:if="{{smsTip}}" class="profile-subtitle">{{smsTip}}</view><button class="primary-button" bindtap="loginBySms" loading="{{busy}}" disabled="{{busy}}">登录</button></view>
+      </block>
+    </view>
+
+    <navigator class="membership-banner" url="/pages/member-tiers/member-tiers">
+      <view class="member-topline"><text class="member-eyebrow">MEMBERSHIP</text><text class="member-link">查看权益 <text>↗</text></text></view>
+      <view class="member-title">解锁更多合作机会</view>
+      <view class="member-description">让每一份创作，都有更大的舞台</view>
+      <view class="member-levels"><text class="level-blue">蓝V</text><text class="level-yellow">黄V</text><text class="level-red">红V</text><text class="level-caption">会员等级与权益</text></view>
+    </navigator>
+
+    <view class="section-heading"><text>常用功能</text><text class="section-caption">学习与创作</text></view>
+    <view class="shortcut-grid">
+      <navigator url="/pages/courses/courses" open-type="switchTab" class="shortcut"><view class="shortcut-icon coral"><text class="stitch-symbol">menu_book</text></view><text>我的课程</text></navigator>
+      <navigator url="/pages/student-tasks/student-tasks" class="shortcut"><view class="shortcut-icon amber"><text class="stitch-symbol">assignment_turned_in</text></view><text>创作任务</text></navigator>
+      <navigator wx:if="{{features.resumes}}" url="/pages/business/business?mode=resumes" class="shortcut"><view class="shortcut-icon blue"><text class="stitch-symbol">description</text></view><text>简历投递</text></navigator>
+      <navigator url="/pages/messages/messages" class="shortcut"><view class="shortcut-icon violet"><text class="stitch-symbol">notifications</text></view><text>消息通知</text></navigator>
+    </view>
+
+    <navigator wx:if="{{features.training}}" class="training-banner" url="/pages/training-signup/training-signup"><view class="training-icon"><text class="stitch-symbol">school</text></view><view class="training-info"><view class="row-title">校园创作者培训</view><view class="row-subtitle">公开课 · 三天培训 · 报名登记</view></view><text class="training-action">去了解 ›</text></navigator>
+
+    <view wx:if="{{logged && me}}" class="progress-card">
+      <view class="card-heading"><text>我的进度</text><navigator url="/pages/messages/messages" class="subtle-link">查看全部 ›</navigator></view>
+      <navigator class="verification-row" url="/pages/roles/roles"><view class="verification-icon"><text class="stitch-symbol">verified</text></view><view class="row-info"><view class="row-title">身份认证</view><view class="row-subtitle">{{me.verificationNote || '完善身份资料，开启校园合作'}}</view></view><text class="status-chip {{me.verification==='通过'?'status-approved':''}}">{{me.verification}}</text><text class="row-chevron">›</text></navigator>
+      <view wx:if="{{me.applications.length}}" class="application-area"><view wx:for="{{me.applications}}" wx:key="id" wx:if="{{index===0 || expandedProgress}}" class="application-row"><view class="application-top"><text class="row-title">{{item.city || '校园达人'}} · 报名申请</text><text class="application-status">{{item.status}}</text></view><view wx:if="{{item.note}}" class="application-note">{{item.note}}</view></view><button wx:if="{{me.applications.length > 1}}" class="text-button" bindtap="toggleProgress">{{expandedProgress ? '收起记录' : '展开其余报名记录'}}</button></view>
+      <view wx:else class="no-progress">还没有报名记录，去发现新的机会吧。</view>
+    </view>
+
+    <view class="section-heading"><text>我的服务</text></view>
+    <view class="service-list">
+      <navigator class="service-row" url="/pages/roles/roles"><view class="service-icon"><text class="stitch-symbol">badge</text></view><text class="row-title">身份与工作台</text><text class="row-chevron">›</text></navigator>
+      <navigator wx:if="{{features.orders}}" class="service-row" url="/pages/business/business?mode=orders"><view class="service-icon"><text class="stitch-symbol">description</text></view><text class="row-title">合作订单</text><text class="service-hint">合作进度</text><text class="row-chevron">›</text></navigator>
+      <navigator wx:if="{{features.settlements}}" class="service-row" url="/pages/business/business?mode=settlements"><view class="service-icon"><text class="stitch-symbol">bar_chart</text></view><text class="row-title">月度对账</text><text class="row-chevron">›</text></navigator>
+      <navigator wx:if="{{features.scholarships}}" class="service-row" url="/pages/business/business?mode=scholarships"><view class="service-icon"><text class="stitch-symbol">auto_awesome</text></view><text class="row-title">周榜助学金</text><text class="row-chevron">›</text></navigator>
+      <navigator class="service-row" url="/pages/contracts/contracts"><view class="service-icon"><text class="stitch-symbol">description</text></view><text class="row-title">我的协议</text><text class="row-chevron">›</text></navigator>
+      <navigator class="service-row" url="/pages/settings/settings"><view class="service-icon"><text class="stitch-symbol">settings</text></view><text class="row-title">设置与隐私</text><text class="row-chevron">›</text></navigator>
+    </view>
+    <button wx:if="{{logged}}" class="logout-button" bindtap="exit" disabled="{{busy}}">退出登录 / 切换账号</button>
+    <view class="mine-footer">红薯商书院 · 陪伴校园创作者成长</view>
+  </view>
+</view>

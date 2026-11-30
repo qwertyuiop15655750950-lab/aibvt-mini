@@ -1,0 +1,70 @@
+<view>
+  <view class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header">
+    <view class="tw80 tw152 tw40 tw87 tw92"><view class="tw51 tw196 tw190">招募岗位</view></view>
+  </view>
+
+  <view style="padding:28rpx 32rpx 0">
+    <view class="seg">
+      <button bindtap="tab" data-kind="recruits" class="seg-btn {{kind==='recruits'?'active':''}}">达人招募</button>
+      <button bindtap="tab" data-kind="jobs" class="seg-btn {{kind==='jobs'?'active':''}}">校园岗位</button>
+    </view>
+  </view>
+
+  <scroll-view class="chips" scroll-x="true" enable-flex="true" show-scrollbar="false" style="flex-wrap:nowrap">
+    <button bindtap="resetFilters" class="chip">最新发布</button>
+    <picker bindchange="chooseFilter" data-key="city" range="{{filterOptions.city}}" value="{{filterIndexes.city}}"><view class="chip">城市：{{cityLabel}}</view></picker>
+    <picker bindchange="chooseFilter" data-key="type" range="{{filterOptions.type}}" value="{{filterIndexes.type}}"><view class="chip">{{typeLabel}}</view></picker>
+    <picker bindchange="chooseFilter" data-key="track" range="{{filterOptions.track}}" value="{{filterIndexes.track}}"><view class="chip">{{trackLabel}}</view></picker>
+    <picker bindchange="chooseFilter" data-key="status" range="{{filterOptions.status}}" value="{{filterIndexes.status}}"><view class="chip">状态：{{statusLabel}}</view></picker>
+  </scroll-view>
+
+  <view style="padding:8rpx 40rpx 80rpx">
+    <view wx:if="{{loading}}" style="padding:8rpx 40rpx"><view class="skel"></view><view class="skel"></view></view>
+    <view wx:elif="{{error}}" class="empty" style="text-align:center">{{error}}<button bindtap="retry">重新加载</button></view>
+    <view wx:elif="{{!visibleItems.length}}" class="empty" style="text-align:center">已加载内容无匹配结果</view>
+    <block wx:else>
+      <block wx:for="{{visibleItems}}" wx:key="id">
+        <view wx:if="{{kind==='recruits'}}" class="recruit-card" hover-class="card-press" style="margin:20rpx 0 0">
+          <view style="display:flex;align-items:flex-start;gap:16rpx">
+            <view class="rc-title" style="flex:1;min-width:0">{{item.title}}</view>
+            <text class="rc-status {{item.statusClass}}">{{item.statusLabel || item.status || '招聘中'}}</text>
+          </view>
+          <view class="rc-meta">
+            <view wx:if="{{item.city}}"><text class="k">城市</text><text class="v">{{item.city}}</text></view>
+            <view wx:if="{{item.dateText}}"><text class="k">时间</text><text class="v">{{item.dateText}}</text></view>
+            <view wx:if="{{item.place}}"><text class="k">地点</text><text class="v">{{item.place}}</text></view>
+          </view>
+          <view wx:if="{{item.detail}}" class="rc-desc">{{item.detail}}</view>
+          <view class="rc-total">共需 <text class="need">{{item.need}} 位</text> · 已招募 {{item.got}} 位 · 还差 {{item.left}} 位</view>
+          <view class="bar"><view class="bar-i" style="width:{{item.percent}}%"></view></view>
+          <block wx:for="{{item.quota}}" wx:for-item="q" wx:key="label">
+            <view class="quota-row">
+              <text class="tag-dot {{q.dot}} {{q.dot==='off'?'off':'on'}}">{{q.ch}}</text>
+              <text class="q-label">{{q.label}}</text>
+              <text class="q-nums">需要 <text class="b">{{q.need}} 位</text> · 已招募 {{q.got}} 位 · 还差 {{q.left}} 位</text>
+            </view>
+          </block>
+          <view class="rc-foot">
+            <view class="rc-fee" wx:if="{{item.fee !== null}}">¥<text class="n">{{item.fee}}</text> 元 / 人<text wx:if="{{item.totalFee !== null}}"> · 合计 ¥{{item.totalFee}}</text></view>
+            <view class="rc-fee" wx:else>费用待确认</view>
+            <button bindtap="detail" data-i="{{index}}" class="rc-apply" hover-class="btn-press">查看详情</button>
+          </view>
+        </view>
+
+        <view wx:else class="job-card" hover-class="card-press" style="margin-top:20rpx">
+          <view class="job-top">
+            <view class="h3">{{item.title}}</view>
+            <view class="job-pay" wx:if="{{item.payHourly || item.payMonthly}}">
+              <text wx:if="{{item.payHourly}}" class="pay-h">{{item.payHourly}}</text>
+              <text wx:if="{{item.payMonthly}}" class="pay-m">{{item.payMonthly}}</text>
+            </view>
+          </view>
+          <view class="p">{{item.catLabel}}{{item.location ? ' · ' + item.location : ''}}{{item.headcount ? ' · 招 ' + item.headcount + ' 人' : ''}}{{item.experience ? ' · ' + item.experience : ''}}</view>
+          <view wx:if="{{item.detail}}" class="p" style="margin-top:8rpx">{{item.detail}}</view>
+          <button bindtap="detail" data-i="{{index}}" class="rc-apply" hover-class="btn-press" style="margin-top:20rpx">查看详情</button>
+        </view>
+      </block>
+    </block>
+    <button wx:if="{{more && !loading && !error}}" bindtap="onReachBottom" class="btn-line">加载更多</button>
+  </view>
+</view>

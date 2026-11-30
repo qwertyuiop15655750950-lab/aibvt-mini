@@ -1,0 +1,36 @@
+<view class="tw109 tw217 tw115 tw16 tw129">
+  <view class="tw168 tw199 tw220 tw17 tw24 tw28 stitch-header">
+    <view class="tw80 tw152 tw40 tw87 tw91">
+      <navigator class="tw215 tw80 tw84 tw87 tw190" open-type="navigateBack" url="/pages/roles/roles">返回</navigator>
+      <view class="tw51 tw196 tw190">老师工作台</view><view class="tw215"></view>
+    </view>
+  </view>
+  <view class="tw152 tw142 tw40 tw42 tw56"><navigator wx:if="{{features.trainingAdmin}}" class="tw188 tw143" url="/pages/business/business?mode=trainingAdmin">培训名单与签到 ›</navigator>
+    <view class="tw17 tw163 tw122 tw40 tw42 tw58">
+      <view class="tw197">课程作业（无收入）</view>
+      <view class="tw179 tw191">课程与课时只用于学习。</view>
+      <navigator wx:if="{{!busy && !error}}" class="tw105 tw163 tw123 tw13 tw187 tw180" url="/pages/teacher-publish/teacher-publish">新建课程 / 上传视频</navigator>
+    </view>
+    <view class="tw17 tw163 tw122">
+      <view class="tw197">商单任务（有收入）</view>
+      <view class="tw179 tw191">与课程作业分开，资格与报名状态以招募页面为准。</view>
+      <navigator class="tw188 tw143" url="/pages/recruits/recruits" open-type="switchTab">查看招募岗位</navigator>
+    </view>
+    <view wx:if="{{busy}}">正在读取…</view>
+    <view wx:if="{{error}}" class="tw186">{{error}}<button bindtap="load">重试</button></view>
+    <block wx:if="{{!busy && !error}}">
+      <view class="tw197">我的课程</view>
+      <view wx:if="{{!courses.length}}" class="tw191">暂无课程</view>
+      <view wx:for="{{courses}}" wx:key="id" class="tw17 tw163 tw122">
+        <view class="tw197">{{item.title}}</view>
+        <view class="tw179 tw191">{{item.label}} · {{item.lessons.length}} 课时</view>
+        <view wx:if="{{item.reviewNote}}" class="tw179 tw186">审核说明：{{item.reviewNote}}</view>
+        <navigator wx:if="{{item.editable}}" class="tw188 tw143" url="/pages/teacher-publish/teacher-publish?id={{item.id}}">继续编辑</navigator>
+      </view>
+      <view wx:if="{{videos.length}}" class="tw17 tw163 tw122">
+        <view class="tw197">已上传，未关联课程</view>
+        <view wx:for="{{videos}}" wx:key="id" class="tw179">{{item.title}}</view>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,163 @@
+<view>
+  <view style="padding-top:{{navTop}}px!important" class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header"><view style="height:{{navHeight}}px;padding-left:{{navReserve}}px;padding-right:{{navReserve}}px" class="tw80 tw152 tw40 tw87 tw92"><view class="brand-dual-logos"><image class="brand-hongshu-logo" src="/assets/brand-hongshu.png" mode="aspectFit"></image><image class="brand-headmaster-logo" src="/assets/brand-headmaster.jpg" mode="aspectFit"></image></view></view></view>
+
+  <swiper class="hero-swiper anim-in" autoplay="{{true}}" interval="5000" duration="500" circular="{{true}}" indicator-dots="{{true}}" indicator-color="rgba(255,255,255,.45)" indicator-active-color="#ffffff">
+    <swiper-item>
+      <view class="hero-slide">
+        <image class="hero-bg" src="/assets/stitch/hero-campus.jpg" mode="aspectFill"></image>
+        <view class="hero-scrim"></view>
+        <view class="hero-content">
+          <view class="hero-kicker">红薯达人 · 校园成长计划</view>
+          <view class="h1">校园内容创作，<view class="hero-accent">从这里开始</view></view>
+          <view class="p">学课程、看案例、接招募，一步步完成你的达人计划</view>
+          <view class="hero-btns">
+            <navigator class="btn btn-white" url="/pages/courses/courses" open-type="switchTab">开始学习</navigator>
+            <navigator class="btn btn-ghost" url="/pages/guest-application/guest-application">申请达人</navigator>
+          </view>
+        </view>
+      </view>
+    </swiper-item>
+    <swiper-item>
+      <view class="hero-slide">
+        <image class="hero-bg" src="/assets/stitch/cover-plan.jpg" mode="aspectFill"></image>
+        <view class="hero-scrim"></view>
+        <view class="hero-content">
+          <view class="hero-kicker">精选课程</view>
+          <view class="h1">从零学起，<view class="hero-accent">做出第一条爆文</view></view>
+          <view class="p">选题、标题、拍摄剪辑，跟着课程一步步练</view>
+          <view class="hero-btns">
+            <navigator class="btn btn-white" url="/pages/courses/courses" open-type="switchTab">开始学习</navigator>
+          </view>
+        </view>
+      </view>
+    </swiper-item>
+    <swiper-item>
+      <view class="hero-slide">
+        <image class="hero-bg" src="/assets/stitch/cover-desk.jpg" mode="aspectFill"></image>
+        <view class="hero-scrim"></view>
+        <view class="hero-content">
+          <view class="hero-kicker">达人案例</view>
+          <view class="h1">看看同行，<view class="hero-accent">找到你的赛道</view></view>
+          <view class="p">美妆、生活、旅游，校园达人都在这里</view>
+          <view class="hero-btns">
+            <navigator class="btn btn-white" url="/pages/influencers/influencers" open-type="switchTab">全部达人</navigator>
+          </view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <navigator wx:if="{{features.training}}" class="home-training-entry" url="/pages/training-signup/training-signup"><view><text class="home-training-title">校园创作者培训</text><view class="home-training-copy">公开课 · 三天培训 · 全日制在校学生与老师免费</view></view><text>报名了解 ›</text></navigator>
+  <view class="entry-row anim-in anim-d1">
+    <navigator class="entry-item" url="/pages/courses/courses" open-type="switchTab"><view class="st-icon pro"><text class="stitch-symbol">edit_note</text></view><view class="lb">创作指南</view><view class="sub">从零学起</view></navigator>
+    <navigator class="entry-item" url="/pages/influencers/influencers" open-type="switchTab"><view class="st-icon pro"><text class="stitch-symbol">auto_awesome</text></view><view class="lb">达人案例</view><view class="sub">看看同行</view></navigator>
+    <navigator class="entry-item" url="/pages/recruits/recruits" open-type="switchTab"><view class="st-icon pro"><text class="stitch-symbol">assignment_ind</text></view><view class="lb">招募报名</view><view class="sub">接招募</view></navigator>
+    <navigator class="entry-item" url="/pages/enterprise/enterprise"><view class="st-icon pro"><text class="stitch-symbol">handshake</text></view><view class="lb">企业合作</view><view class="sub">谈合作</view></navigator>
+  </view>
+
+  <view wx:if="{{loading}}" style="padding:28rpx 32rpx 0"><view class="skel"></view><view class="skel sm"></view></view>
+  <view wx:elif="{{error}}" class="empty" style="text-align:center">{{error}}<button bindtap="retry">重新加载</button></view>
+  <block wx:else>
+    <view class="sec-wrap anim-in anim-d2">
+      <view class="sec-head"><view><view class="sec-eyebrow">精选课程</view><view class="h2">推荐课程</view></view><navigator class="more" url="/pages/courses/courses" open-type="switchTab">查看全部 ›</navigator></view>
+      <view wx:if="{{!courses.length}}" class="empty">暂无已发布课程</view>
+      <scroll-view wx:else class="cat-flow" scroll-x="true" show-scrollbar="false">
+        <view class="cat-track {{flowPaused?'paused':''}}">
+          <navigator wx:for="{{courses}}" wx:key="id" class="flow-card poster" hover-class="flow-press" url="/pages/course-detail/course-detail?id={{item.id}}">
+            <view class="flow-art">
+              <image wx:if="{{item.coverUrl}}" class="flow-cover" src="{{item.coverUrl}}" mode="aspectFill"></image>
+              <text wx:else class="flow-art-char">{{item.initial}}</text>
+            </view>
+            <view class="flow-scrim"></view>
+            <view class="flow-body"><view class="h3">{{item.title}}</view><view class="p">{{item.categoryName}}{{item.teacher ? ' · ' + item.teacher : ''}}</view></view>
+          </navigator>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="sec-wrap anim-in anim-d3">
+      <view class="sec-head"><view><view class="sec-eyebrow">达人案例</view><view class="h2">人气达人</view></view><navigator class="more" url="/pages/influencers/influencers" open-type="switchTab">全部达人 ›</navigator></view>
+      <view wx:if="{{!talents.length}}" class="empty">暂无达人数据</view>
+      <scroll-view wx:else class="talent-strip" scroll-x="true">
+        <view wx:for="{{talents}}" wx:key="id" class="talent-mini" hover-class="card-press" bindtap="openTalent" data-id="{{item.id}}">
+          <view class="avatar-wrap">
+            <image wx:if="{{item.avatarUrl}}" class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+            <view wx:else class="avatar {{item.isXhs?'red':''}}">{{item.initial}}</view>
+            <view class="avatar-badge {{item.isXhs?'xhs':'dy'}}">{{item.isXhs?'红':'♪'}}</view>
+          </view>
+          <view class="h3">{{item.title}}</view>
+          <text wx:if="{{item.tierName}}" class="tier {{item.tierCls}}">{{item.tierName}}</text>
+          <view class="p">{{item.meta1}}</view>
+          <view class="p" wx:if="{{item.meta2}}">{{item.meta2}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="sec-wrap anim-in anim-d3">
+      <view class="sec-head"><view><view class="sec-eyebrow">校园招聘</view><view class="h2">招聘公告</view></view><navigator class="more" url="/pages/recruits/recruits" open-type="switchTab">查看全部 ›</navigator></view>
+      <view class="p" style="color:#6B6B6B;font-size:28rpx">正式岗位与投递方式以书院发布为准。</view>
+      <view wx:if="{{!jobs.length}}" class="empty">暂无招聘岗位</view>
+      <navigator wx:for="{{jobs}}" wx:key="id" class="job-card" hover-class="card-press" style="margin-top:20rpx" url="/pages/recruit-detail/recruit-detail?id={{item.id}}&kind=jobs">
+        <view class="job-top">
+          <view class="h3">{{item.title}}</view>
+          <view class="job-pay" wx:if="{{item.payHourly || item.payMonthly}}">
+            <text wx:if="{{item.payHourly}}" class="pay-h">{{item.payHourly}}</text>
+            <text wx:if="{{item.payMonthly}}" class="pay-m">{{item.payMonthly}}</text>
+          </view>
+        </view>
+        <view class="p">{{item.catLabel}}{{item.location ? ' · ' + item.location : ''}}{{item.headcount ? ' · 招 ' + item.headcount + ' 人' : ''}}</view>
+      </navigator>
+    </view>
+
+    <view class="sec-wrap anim-in anim-d4">
+      <view class="sec-head"><view><view class="sec-eyebrow">书院公告</view><view class="h2">公告中心</view></view><navigator class="more" url="/pages/announcements/announcements">全部公告 ›</navigator></view>
+      <view class="ann-tabs mini">
+        <view wx:for="{{annTabs}}" wx:key="*this" class="ann-tab {{annTab===item?'active':''}}" bindtap="pickAnnTab" data-tab="{{item}}">{{item}}</view>
+      </view>
+      <view wx:if="{{!annShown.length}}" class="empty">该分类下暂无公告</view>
+      <view wx:else class="notice-list">
+        <navigator wx:for="{{annShown}}" wx:key="id" class="notice" hover-class="card-press" url="/pages/announcement-detail/announcement-detail?id={{item.id}}">
+          <view class="tag">{{item.cat}}</view><view class="n-title">{{item.title}}</view><view class="n-src">{{item.src}}</view>
+        </navigator>
+      </view>
+    </view>
+
+    <view class="sec-wrap anim-in anim-d5">
+      <view class="sec-head"><view><view class="sec-eyebrow">合作机会</view><view class="h2">最新招募</view></view><navigator class="more" url="/pages/recruits/recruits" open-type="switchTab">全部招募 ›</navigator></view>
+      <view wx:if="{{!recruits.length}}" class="empty">暂无进行中的招募</view>
+      <view wx:for="{{recruits}}" wx:key="id" class="rc-home-card" style="margin-top:20rpx">
+        <view class="rc-top"><text class="rc-city">{{item.city}}</text><text class="rc-status {{item.statusClass}}">{{item.statusLabel}}</text><text class="rc-date">{{item.dateText}}</text></view>
+        <view class="h3">{{item.title}}</view>
+        <view class="rc-home-nums">共需 <text class="b">{{item.need}} 位</text> · 已招募 {{item.got}} 位</view>
+        <button bindtap="openRecruit" data-i="{{index}}" class="btn-line">查看详情</button>
+      </view>
+    </view>
+
+    <view class="sec-wrap anim-in anim-d6">
+      <view class="sec-head"><view><view class="sec-eyebrow">爆文榜单</view><view class="h2">爆文灵感</view></view><navigator class="more" url="/pages/creators/creators">查看榜单 ›</navigator></view>
+      <view wx:if="{{!hotNotes.length}}" class="empty">暂无榜单内容</view>
+      <view wx:else>
+        <view wx:for="{{hotNotes}}" wx:key="id" class="hot-row" hover-class="card-press">
+          <text class="rank">{{item.rank}}</text>
+          <text class="hot-title {{item.cls}}">{{item.title}}</text>
+          <text class="hot-meta">{{item.meta}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="sec-wrap anim-in anim-d6" style="padding-bottom:80rpx">
+      <view class="join-card">
+        <view class="join-eyebrow">成为达人</view>
+        <view class="join-title">从第一条笔记开始</view>
+        <view class="join-desc">学课程、攒作品、接招募，三步成为校园达人。全日制在校学生与老师免费。</view>
+        <view class="join-steps">
+          <view class="join-step"><text class="n">1</text><text>学课程</text></view>
+          <view class="join-step"><text class="n">2</text><text>攒作品</text></view>
+          <view class="join-step"><text class="n">3</text><text>接招募</text></view>
+        </view>
+        <navigator class="btn btn-white" url="/pages/guest-application/guest-application">申请达人</navigator>
+        <navigator class="join-link" url="/pages/roles/roles">查看达人分级 ›</navigator>
+      </view>
+    </view>
+  </block>
+</view>

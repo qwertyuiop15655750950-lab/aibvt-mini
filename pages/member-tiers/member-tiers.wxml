@@ -1,0 +1,26 @@
+<view class="membership-page">
+  <view style="padding-top:{{navTop}}px!important" class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header"><view style="height:{{navHeight}}px;padding-left:{{navReserve}}px;padding-right:{{navReserve}}px" class="tw80 tw152 tw40 tw87 tw92 membership-navbar"><button class="membership-back" bindtap="goBack" aria-label="返回上一页"><view class="membership-back-arrow"></view><text>返回</text></button><view class="tw51 tw196 tw190">会员等级</view></view></view>
+  <view class="page-hero anim-in">
+    <view class="h1">会员等级</view>
+    <view class="p">
+      <text class="sub-line">代理会员三档：蓝V · 黄V · 红V，权益随等级递增。</text>
+      <text class="sub-line">支付通道暂未开放，会员状态由平台核定。</text>
+    </view>
+  </view>
+  <view style="padding:28rpx 40rpx 80rpx">
+    <view wx:if="{{checking}}" style="padding:8rpx 0"><view class="skel"></view></view>
+    <view wx:else class="st-card anim-in">
+      <view class="st-head"><view class="st-title">你当前的等级</view></view>
+      <view style="font-size:34rpx;font-weight:800">{{tierName || '尚未开通'}}</view>
+      <view class="st-sub" style="margin-top:8rpx">{{tierName ? '等级与权益由平台核定，如有变动以平台确认为准。' : '未登录或非代理账号时不显示等级，可先查看下方三档说明。'}}</view>
+    </view>
+    <view wx:for="{{tiers}}" wx:key="key" class="st-card membership-card membership-{{item.key}} anim-in">
+      <view class="st-head"><view class="st-title">{{item.name}}</view><text wx:if="{{tierName===item.name}}" class="tier tier-3">当前等级</text></view>
+      <view style="margin-top:20rpx">
+        <view wx:for="{{item.rights}}" wx:for-item="r" wx:key="*this" class="st-sub" style="margin-top:8rpx">· {{r}}</view>
+      </view>
+      <button class="st-btn" hover-class="btn-press" style="margin-top:24rpx" bindtap="openTier" data-tier="{{item.key}}">查看{{item.name}}开通入口</button>
+    </view>
+    <view class="foot-note">商家收费尚未启用。会员年费、保证金和权益额度由平台后台配置，公开页面仅展示权益。</view>
+  </view>
+</view>

@@ -1,0 +1,23 @@
+<view class="page-hero">
+  <view class="h1">爆文笔记</view>
+  <view class="p">
+    <view class="sub-line">达人库里最火的笔记。</view>
+    <view class="sub-line">按点赞 + 评论 + 转发 + 收藏排名。</view>
+  </view>
+</view>
+
+<view class="wrap">
+  <view wx:if="{{loading}}" class="empty">榜单加载中…</view>
+  <view wx:elif="{{error}}" class="error">{{error}}<button bindtap="retry">重新加载</button></view>
+  <view wx:elif="{{!items.length}}" class="empty">内容待发布</view>
+  <block wx:else>
+  <view wx:for="{{items}}" wx:key="id" class="hot-row {{item.rank<=3?'top3':''}}" data-i="{{index}}" bindtap="openNote" hover-class="hot-press">
+    <view class="rank">{{item.rank}}</view>
+    <view class="hot-title {{item.cls}}">{{item.title}}</view>
+    <view class="hot-meta">{{item.meta}}</view>
+    <view class="hot-arrow">›</view>
+  </view>
+  </block>
+  <view wx:if="{{features.takedown}}" class="btn-line" bindtap="copyTakedown" style="margin-top:40rpx">内容下架申请</view>
+  <view wx:if="{{features.scholarships}}" class="foot-note">周榜助学金：笔记须为原创、保留满 30 天，数据以平台榜单为准。</view>
+</view>

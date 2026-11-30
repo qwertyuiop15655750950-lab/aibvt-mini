@@ -1,0 +1,12 @@
+<view class="detail-page">
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+  <view wx:elif="{{error}}" class="state error">{{error}}<button bindtap="retry">重新加载</button></view>
+  <view wx:elif="{{item}}" class="article">
+    <view class="tag">{{item.categoryName}}</view>
+    <view class="title">{{item.title}}</view>
+    <view class="meta">{{item.date}} · 来源：{{item.source}}</view>
+    <view class="summary" wx:if="{{item.summary}}">{{item.summary}}</view>
+    <view class="body">{{item.body}}</view>
+    <button wx:if="{{item.sourceUrl}}" class="source-btn" bindtap="copySource">复制官方原文链接</button>
+  </view>
+</view>

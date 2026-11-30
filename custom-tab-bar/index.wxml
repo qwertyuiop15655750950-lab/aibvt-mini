@@ -1,0 +1,6 @@
+<view class="tabbar">
+  <view wx:for="{{list}}" wx:key="path" wx:for-index="idx" class="item {{selected===idx?'active':''}}" data-url="{{item.path}}" catchtap="switchTab">
+    <image class="icon" src="{{selected===idx?item.selectedIcon:item.icon}}" mode="aspectFit"></image>
+    <text class="label">{{item.text}}</text>
+  </view>
+</view>
