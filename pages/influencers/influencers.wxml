@@ -1,118 +1,87 @@
-<view>
-  <view class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header">
-    <view class="tw80 tw152 tw40 tw87 tw92"><view class="tw51 tw196 tw190">达人库</view></view>
-  </view>
-
-  <view class="page-hero">
-    <view class="h1">达人库</view>
-    <view class="p">
-      <text class="sub-line">四个赛道大学生达人：美业 · 美妆 · 旅游 · 生活。</text>
-      <text class="sub-line">看看他们怎么做账号，学完课程就可以提交申请。</text>
+<template name="profileCard">
+  <view class="talent-card" hover-class="card-press" bindtap="openProfile" data-id="{{item.id}}">
+    <view class="talent-left">
+      <view class="avatar-wrap">
+        <image wx:if="{{item.avatarUrl}}" class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+        <view wx:else class="avatar {{item.isXhs?'red':''}}">{{item.initial}}</view>
+        <view class="avatar-badge {{item.isXhs?'xhs':'dy'}}">{{item.isXhs?'红':'♪'}}</view>
+      </view>
+      <view class="tag-dots">
+        <text class="tag-dot live {{item.dotLive?'on':'off'}}">直</text>
+        <text class="tag-dot camera {{item.dotCamera?'on':'off'}}">镜</text>
+        <text class="tag-dot note {{item.dotNote?'on':'off'}}">笔</text>
+      </view>
+    </view>
+    <view class="talent-body">
+      <view class="h3">
+        {{item.title}}
+        <text class="plat {{item.isXhs?'xhs':''}}">{{item.platform}}</text>
+        <text wx:if="{{item.tierName}}" class="tier {{item.tierCls}}">{{item.tierName}}</text>
+      </view>
+      <view class="meta">{{item.metaText}}</view>
+      <view wx:if="{{item.work}}" class="work">{{item.work}}</view>
+      <view class="src-line {{item.hasSource?'':'none'}}">{{item.srcText}}</view>
     </view>
   </view>
-
-  <view class="chips">
-    <button wx:for="{{platforms}}" wx:key="*this" class="chip {{platformIndex===index?'active':''}}" bindtap="pickFilter" data-key="platformIndex" data-index="{{index}}">{{index===0?'全部平台':item}}</button>
-  </view>
-  <view class="chips" style="margin-top:16rpx">
-    <button wx:for="{{kinds}}" wx:key="*this" class="chip {{kindIndex===index?'active':''}}" bindtap="pickFilter" data-key="kindIndex" data-index="{{index}}">{{item}}</button>
-  </view>
-  <view class="chips" style="margin-top:16rpx">
-    <button wx:for="{{tracks}}" wx:key="*this" class="chip {{trackIndex===index?'active':''}}" bindtap="pickFilter" data-key="trackIndex" data-index="{{index}}">{{index===0?'全部赛道':item}}</button>
-  </view>
-
-  <view style="margin:28rpx 40rpx 0" class="search-box">
-    <text class="stitch-symbol" style="color:#9a9a9a">search</text>
-    <input value="{{query}}" bindinput="onSearch" placeholder="搜索达人名称" />
-    <input value="{{city}}" bindinput="onCity" placeholder="按城市筛选" style="flex:0.6" />
-  </view>
-
-  <view class="seg" style="margin:28rpx 40rpx 0">
-    <button bindtap="toggleGroup" class="seg-btn {{!grouped?'active':''}}">全部列表</button>
-    <button bindtap="toggleGroup" class="seg-btn {{grouped?'active':''}}">按等级分组</button>
-  </view>
-
-  <view class="count-line">
-    共
-    <text class="b">{{total}}</text>
-    位
-  </view>
-
-  <view style="padding:28rpx 40rpx 80rpx">
-    <view wx:if="{{loading && !items.length}}" style="padding:8rpx 0">
-      <view class="skel"></view>
-      <view class="skel"></view>
-      <view class="skel sm"></view>
+</template>
+<view class="directory">
+  <view class="directory-banner">
+    <image class="banner-photo" src="/assets/stitch/hero-campus.jpg" mode="aspectFill" />
+    <view class="banner-shade"></view>
+    <view class="banner-copy">
+      <view class="banner-title">校园创作者</view>
+      <text>美业 · 美妆 · 旅游 · 生活</text>
     </view>
-    <view wx:elif="{{error}}" class="empty" style="text-align:center">
-      {{error}}
-      <button bindtap="retry">重新加载</button>
+  </view>
+  <view class="tools">
+    <view class="inputs">
+      <text class="stitch-symbol">search</text>
+      <input class="name-input" value="{{query}}" bindinput="onSearch" placeholder="搜达人名称" confirm-type="search" />
+      <input class="city-input" value="{{city}}" bindinput="onCity" placeholder="城市" confirm-type="search" />
     </view>
-    <view wx:elif="{{!items.length}}" class="empty" style="text-align:center">当前筛选暂无达人资料</view>
-    <block wx:else>
-      <block wx:if="{{grouped}}">
-        <view wx:for="{{groups}}" wx:key="name" style="margin-bottom:36rpx">
-          <view class="sec-head" style="margin-bottom:12rpx">
-            <view class="h2">{{item.name}}</view>
-            <view class="more">{{item.items.length}} 位</view>
-          </view>
-          <view wx:for="{{item.items}}" wx:for-item="t" wx:key="id" class="talent-card" hover-class="card-press" style="margin-bottom:24rpx" bindtap="openProfile" data-id="{{t.id}}">
-            <view class="talent-left">
-              <view class="avatar-wrap">
-                <image wx:if="{{t.avatarUrl}}" class="avatar-img" src="{{t.avatarUrl}}" mode="aspectFill"></image>
-                <view wx:else class="avatar {{t.isXhs?'red':''}}">{{t.initial}}</view>
-                <view class="avatar-badge {{t.isXhs?'xhs':'dy'}}">{{t.isXhs?'红':'♪'}}</view>
-              </view>
-              <view class="tag-dots">
-                <text class="tag-dot live {{t.dotLive?'on':'off'}}">直</text>
-                <text class="tag-dot camera {{t.dotCamera?'on':'off'}}">镜</text>
-                <text class="tag-dot note {{t.dotNote?'on':'off'}}">笔</text>
-              </view>
-            </view>
-            <view class="talent-body">
-              <view class="h3">
-                {{t.title}}
-                <text class="plat {{t.isXhs?'xhs':''}}">{{t.platform}}</text>
-                <text wx:if="{{t.tierName}}" class="tier {{t.tierCls}}">{{t.tierName}}</text>
-              </view>
-              <view class="meta">{{t.metaText}}</view>
-              <view wx:if="{{t.work}}" class="work">{{t.work}}</view>
-              <view class="src-line {{t.hasSource?'':'none'}}">{{t.srcText}}</view>
-            </view>
-          </view>
+    <view class="filters">
+      <picker range="{{platforms}}" value="{{platformIndex}}" data-key="platformIndex" bindchange="pickFilter">
+        <view class="filter {{platformIndex?'selected':''}}">
+          {{platformIndex?platforms[platformIndex]:'平台'}}
+          <text>⌄</text>
         </view>
-      </block>
-      <block wx:else>
-        <block wx:for="{{items}}" wx:key="id">
-          <view class="talent-card" hover-class="card-press" style="margin-bottom:24rpx" bindtap="openProfile" data-id="{{item.id}}">
-            <view class="talent-left">
-              <view class="avatar-wrap">
-                <image wx:if="{{item.avatarUrl}}" class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill"></image>
-                <view wx:else class="avatar {{item.isXhs?'red':''}}">{{item.initial}}</view>
-                <view class="avatar-badge {{item.isXhs?'xhs':'dy'}}">{{item.isXhs?'红':'♪'}}</view>
-              </view>
-              <view class="tag-dots">
-                <text class="tag-dot live {{item.dotLive?'on':'off'}}">直</text>
-                <text class="tag-dot camera {{item.dotCamera?'on':'off'}}">镜</text>
-                <text class="tag-dot note {{item.dotNote?'on':'off'}}">笔</text>
-              </view>
-            </view>
-            <view class="talent-body">
-              <view class="h3">
-                {{item.title}}
-                <text class="plat {{item.isXhs?'xhs':''}}">{{item.platform}}</text>
-                <text wx:if="{{item.tierName}}" class="tier {{item.tierCls}}">{{item.tierName}}</text>
-              </view>
-              <view class="meta">{{item.metaText}}</view>
-              <view wx:if="{{item.work}}" class="work">{{item.work}}</view>
-              <view class="src-line {{item.hasSource?'':'none'}}">{{item.srcText}}</view>
-            </view>
-          </view>
-        </block>
-      </block>
-      <view wx:if="{{loading}}" class="empty" style="text-align:center">加载更多…</view>
-      <view wx:elif="{{!more}}" class="empty" style="text-align:center">已加载全部 {{total}} 位达人</view>
-      <view class="foot-note">粉丝数为公开榜单快照，会随账号成长上下浮动，不按某个固定数字卡线；卡片链接中，部分为账号主页直链，其余为公开榜单、报道或视频来源页，没有链接的账号主页待 App 内补齐。</view>
-    </block>
+      </picker>
+      <picker range="{{kinds}}" value="{{kindIndex}}" data-key="kindIndex" bindchange="pickFilter">
+        <view class="filter {{kindIndex?'selected':''}}">
+          {{kindIndex?kinds[kindIndex]:'类型'}}
+          <text>⌄</text>
+        </view>
+      </picker>
+      <picker range="{{tracks}}" value="{{trackIndex}}" data-key="trackIndex" bindchange="pickFilter">
+        <view class="filter {{trackIndex?'selected':''}}">
+          {{trackIndex?tracks[trackIndex]:'赛道'}}
+          <text>⌄</text>
+        </view>
+      </picker>
+    </view>
   </view>
+  <view class="result-heading">
+    <view>
+      达人名单
+      <text wx:if="{{!loading && !error}}" class="result-count">{{total}} 位</text>
+    </view>
+    <button class="group-switch" bindtap="toggleGroup">{{grouped?'切换到列表':'按等级分组'}}</button>
+  </view>
+  <view wx:if="{{loading && !items.length}}" class="result-state">正在加载达人资料…</view>
+  <view wx:elif="{{error}}" class="result-state">
+    {{error}}
+    <button class="state-action" bindtap="retry">重新加载</button>
+  </view>
+  <view wx:elif="{{!items.length}}" class="result-state">
+    <view class="state-title">{{query || city || platformIndex || kindIndex || trackIndex ? '没有找到匹配的达人' : '暂无公开达人资料'}}</view>
+    <button wx:if="{{query || city || platformIndex || kindIndex || trackIndex}}" class="state-action" bindtap="clearFilters">清除筛选</button>
+  </view>
+  <block wx:else>
+    <block wx:if="{{grouped}}" wx:for="{{groups}}" wx:key="name">
+      <view class="group-label">{{item.name}} · {{item.items.length}} 位</view>
+      <template wx:for="{{item.items}}" wx:for-item="profile" wx:key="id" is="profileCard" data="{{item:profile}}" />
+    </block>
+    <block wx:if="{{!grouped}}"><template wx:for="{{items}}" wx:key="id" is="profileCard" data="{{item}}" /></block>
+    <view class="list-end">{{loading?'加载更多…':more?'':'已加载全部达人'}}</view>
+  </block>
 </view>

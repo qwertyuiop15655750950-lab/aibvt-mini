@@ -63,7 +63,11 @@ Page({
   },
   pickFilter(e) {
     const key = e.currentTarget.dataset.key
-    this.setData({ [key]: Number(e.currentTarget.dataset.index) })
+    this.setData({ [key]: Number(e.detail.value) })
+    return this.search()
+  },
+  clearFilters() {
+    this.setData({ platformIndex: 0, kindIndex: 0, trackIndex: 0, query: '', city: '' })
     return this.search()
   },
   onSearch(e) {
