@@ -23,7 +23,7 @@ npx tsc --noEmit
 npm run build
 ```
 
-小程序 API 基址由 `utils/config.js` 的 `baseURL` 唯一决定，当前是 `https://api.aidpt.com`。微信公众平台应在同一 AppID 的 `request`、`uploadFile`、`downloadFile` 三栏登记该域名。不要将 Web 地址当作 API 的回退地址。
+小程序 API 基址由 `utils/config.js` 的 `baseURL` 唯一决定，当前是 `https://xhskol.com`。微信公众平台应在同一 AppID 的 `request`、`uploadFile`、`downloadFile` 三栏登记该域名。不要将 Web 地址当作 API 的回退地址。
 
 临时检查新的服务器地址：
 
