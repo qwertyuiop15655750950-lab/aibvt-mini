@@ -1,11 +1,13 @@
 const features = require('../../utils/features')
 const { request, assetUrl } = require('../../utils/request')
 const { display, publicInfluencer } = require('../../utils/lists')
-const fmt = (v) => {
-  const d = new Date(v)
-  return isNaN(d.getTime()) ? '' : d.getMonth() + 1 + '月' + d.getDate() + '日'
+function formatMonthDay(value) {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return ''
+  return date.getMonth() + 1 + '月' + date.getDate() + '日'
 }
-// 课程封面：接口没给图时按分类配本地实拍图（push8）；接口有图时优先用接口的
+
+// 接口未提供封面时，按课程分类使用包内图片。
 const COVER_BY_CAT = {
   拍摄剪辑: '/assets/stitch/hero-campus.jpg',
   账号基础: '/assets/stitch/cover-desk.jpg',
@@ -16,6 +18,16 @@ const COVER_BY_CAT = {
   美妆种草: '/assets/stitch/cover-beauty.jpg',
   旅游内容: '/assets/stitch/cover-travel.jpg',
 }
+function influencerCard(influencer) {
+  const card = display('influencers', influencer)
+  const followers = card.followerText === '未公开' ? '' : '粉丝 ' + card.followerText
+  return {
+    ...card,
+    meta1: [card.track, followers].filter(Boolean).join(' · '),
+    meta2: card.city || '',
+  }
+}
+
 Page({
   data: {
     features,
@@ -48,7 +60,7 @@ Page({
   },
   onUnload() {
     this._alive = false
-    this._run = (this._run || 0) + 1
+    this._requestId = (this._requestId || 0) + 1
   },
   setNativeHeader() {
     try {
@@ -70,23 +82,28 @@ Page({
   },
   async load() {
     if (!this._alive) return
-    const run = (this._run = (this._run || 0) + 1)
+    const requestId = (this._requestId || 0) + 1
+    this._requestId = requestId
     this.setData({ loading: true, error: '' })
     try {
-      const [d, c, j] = await Promise.all([
+      const [home, coursePage, jobPage] = await Promise.all([
         request('home'),
         request('courses', 'GET', { pageSize: 8 }),
         request('jobs', 'GET', { pageSize: 6 }).catch(() => ({ items: [] })),
       ])
-      const ann = (d.announcements || []).map((a) => ({
-        id: a.id,
-        title: a.title,
-        cat: a.categoryName,
-        src: a.source && a.source !== '待发布' ? '来源：' + a.source : fmt(a.publishedAt),
+      // 页面退出或较新的刷新已经开始时，丢弃这次响应。
+      if (!this._alive || requestId !== this._requestId) return
+      const announcements = (home.announcements || []).map((announcement) => ({
+        id: announcement.id,
+        title: announcement.title,
+        cat: announcement.categoryName,
+        src:
+          announcement.source && announcement.source !== '待发布'
+            ? '来源：' + announcement.source
+            : formatMonthDay(announcement.publishedAt),
       }))
-      const annTabs = ['全部'].concat(Array.from(new Set(ann.map((a) => a.cat).filter(Boolean))))
-      if (run !== this._run || !this._alive) return
-      const courseItems = c.items.map((course) => ({
+      const categories = announcements.map((announcement) => announcement.cat).filter(Boolean)
+      const courseItems = coursePage.items.map((course) => ({
         ...course,
         coverUrl: assetUrl(course.coverUrl) || COVER_BY_CAT[course.categoryName] || '',
         initial: (course.title || '课').charAt(0),
@@ -94,36 +111,26 @@ Page({
       this.setData({
         loading: false,
         error: '',
-        annList: ann,
-        annTabs,
-        annShown: ann,
+        annList: announcements,
+        annTabs: ['全部', ...new Set(categories)],
+        annShown: announcements,
         courses: courseItems,
         // 海报带无缝循环：同一份课程复制两份，动画平移 -50% 后接回起点
         flowItems: courseItems.concat(courseItems),
-        jobs: (j.items || []).slice(0, 6).map((x) => display('jobs', x)),
-        recruits: (d.recruits || []).slice(0, 6).map((r) => display('recruits', r)),
-        talents: (d.influencers || [])
-          .filter(publicInfluencer)
-          .slice(0, 6)
-          .map((x) => {
-            const it = display('influencers', x)
-            it.meta1 = [it.track, it.followerText !== '未公开' ? '粉丝 ' + it.followerText : '']
-              .filter(Boolean)
-              .join(' · ')
-            it.meta2 = it.city || ''
-            return it
-          }),
+        jobs: (jobPage.items || []).slice(0, 6).map((job) => display('jobs', job)),
+        recruits: (home.recruits || []).slice(0, 6).map((recruit) => display('recruits', recruit)),
+        talents: (home.influencers || []).filter(publicInfluencer).slice(0, 6).map(influencerCard),
         // 走 display() 的 safe() 过滤：标题含收益/佣金/价格数字时降级为“内容详情”。
-        hotNotes: (d.hotNotes || []).slice(0, 5).map((n) => ({
-          id: n.id,
-          rank: n.rank,
-          cls: n.rank <= 3 ? 'hot-t' + n.rank : '',
-          title: display('hot-notes', n).title,
-          meta: n.creatorName + ' · 热度 ' + (n.score || 0).toLocaleString(),
+        hotNotes: (home.hotNotes || []).slice(0, 5).map((note) => ({
+          id: note.id,
+          rank: note.rank,
+          cls: note.rank <= 3 ? 'hot-t' + note.rank : '',
+          title: display('hot-notes', note).title,
+          meta: note.creatorName + ' · 热度 ' + (note.score || 0).toLocaleString(),
         })),
       })
     } catch (e) {
-      if (run === this._run && this._alive)
+      if (requestId === this._requestId && this._alive)
         this.setData({
           loading: false,
           error: e.message,
