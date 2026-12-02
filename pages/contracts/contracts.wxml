@@ -19,10 +19,14 @@
       <scroll-view scroll-y class="reader" lower-threshold="6" bindscrolltolower="bottom">
         <text class="content" selectable>{{contract.contentSnapshot}}</text>
       </scroll-view>
-      <checkbox-group bindchange="confirm"><label class="consent"><checkbox value="read" disabled="{{!read || busy}}" checked="{{agreed}}" color="#bf0029" />我已阅读并同意本协议</label></checkbox-group>
+      <checkbox-group bindchange="confirm">
+        <label class="consent">
+          <checkbox value="read" disabled="{{!read || busy}}" checked="{{agreed}}" color="#bf0029" />
+          我已阅读并同意本协议
+        </label>
+      </checkbox-group>
       <view>手写签名</view>
-      <canvas canvas-id="contract-signature" class="signature" disable-scroll="{{agreed}}" aria-label="手写签名区"
-        bindtouchstart="start" catchtouchmove="move" bindtouchend="end" bindtouchcancel="end"></canvas>
+      <canvas canvas-id="contract-signature" class="signature" disable-scroll="{{agreed}}" aria-label="手写签名区" bindtouchstart="start" catchtouchmove="move" bindtouchend="end" bindtouchcancel="end"></canvas>
       <button class="small" bindtap="clear" disabled="{{!agreed || busy}}">清除签名</button>
       <view class="sms">
         <input value="{{code}}" type="number" maxlength="6" bindinput="onCode" disabled="{{!agreed || busy}}" placeholder="实名手机号验证码" />

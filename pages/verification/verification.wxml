@@ -11,10 +11,22 @@
     <view class="tw152 tw142 tw40 tw42 tw56">
       <view class="tw17 tw23 tw28 tw163 tw122 tw40 tw42 tw57">
         <view class="tw61 tw64 tw55 tw180">
-          <view class="tw40 tw42 tw53"><view class="tw68 tw161 tw6"></view><view class="tw49 tw185 tw188">1.选身份</view></view>
-          <view class="tw40 tw42 tw53"><view class="tw68 tw161 tw6"></view><view class="tw49 tw185 tw190">2.填资料</view></view>
-          <view class="tw40 tw42 tw53"><view class="tw68 tw161 tw6"></view><view class="tw49 tw185 tw190">3.传材料</view></view>
-          <view class="tw40 tw42 tw53"><view class="tw68 tw161 tw6"></view><view class="tw49 tw185 tw190">4.提交</view></view>
+          <view class="tw40 tw42 tw53">
+            <view class="tw68 tw161 tw6"></view>
+            <view class="tw49 tw185 tw188">1.选身份</view>
+          </view>
+          <view class="tw40 tw42 tw53">
+            <view class="tw68 tw161 tw6"></view>
+            <view class="tw49 tw185 tw190">2.填资料</view>
+          </view>
+          <view class="tw40 tw42 tw53">
+            <view class="tw68 tw161 tw6"></view>
+            <view class="tw49 tw185 tw190">3.传材料</view>
+          </view>
+          <view class="tw40 tw42 tw53">
+            <view class="tw68 tw161 tw6"></view>
+            <view class="tw49 tw185 tw190">4.提交</view>
+          </view>
         </view>
         <view class="tw61 tw63 tw58 tw144 tw30 tw28">
           <button class="tw105 tw160 tw49 tw184 {{type==='creator'?'tw14 tw188':'tw17 tw191'}}" bindtap="pickType" data-type="creator">老师申请</button>
@@ -28,33 +40,33 @@
 
         <view wx:if="{{type!=='creator'}}" class="tw40 tw42 tw53">
           <view class="tw49 tw184 tw190">{{type==='merchant'?'企业名称':'申请主体名称'}}</view>
-          <input name="businessName" class="tw106 tw149 tw163 tw23 tw28 tw179" placeholder="请输入营业执照全称"/>
+          <input name="businessName" class="tw106 tw149 tw163 tw23 tw28 tw179" placeholder="请输入营业执照全称" />
         </view>
         <view wx:if="{{type!=='creator'}}" class="tw40 tw42 tw53">
           <view class="tw49 tw184 tw190">统一社会信用代码</view>
-          <input name="businessLicenseNo" class="tw106 tw149 tw163 tw23 tw28 tw179" maxlength="100" placeholder="请输入营业执照上的统一社会信用代码"/>
+          <input name="businessLicenseNo" class="tw106 tw149 tw163 tw23 tw28 tw179" maxlength="100" placeholder="请输入营业执照上的统一社会信用代码" />
         </view>
 
         <view class="tw40 tw42 tw53">
           <view class="tw49 tw184 tw190">{{type==='agent'?'负责人姓名':'真实姓名'}}</view>
-          <input name="realName" class="tw106 tw149 tw163 tw23 tw28 tw179" maxlength="100" placeholder="请输入证件上的姓名"/>
+          <input name="realName" class="tw106 tw149 tw163 tw23 tw28 tw179" maxlength="100" placeholder="请输入证件上的姓名" />
         </view>
         <view class="tw40 tw42 tw53">
           <view class="tw49 tw184 tw190">联系手机号</view>
-          <input name="phone" type="number" maxlength="11" class="tw106 tw149 tw163 tw23 tw28 tw179 tw169" placeholder="请输入11位手机号"/>
+          <input name="phone" type="number" maxlength="11" class="tw106 tw149 tw163 tw23 tw28 tw179 tw169" placeholder="请输入11位手机号" />
         </view>
         <view class="tw40 tw42 tw53">
           <view class="tw49 tw184 tw190">身份证号</view>
-          <input name="idCardNo" maxlength="18" class="tw106 tw149 tw163 tw23 tw28 tw179" placeholder="仅用于实名认证审核"/>
+          <input name="idCardNo" maxlength="18" class="tw106 tw149 tw163 tw23 tw28 tw179" placeholder="仅用于实名认证审核" />
         </view>
 
         <view wx:if="{{type==='creator'}}" class="tw40 tw42 tw53">
           <view class="tw49 tw184 tw190">所在学校</view>
-          <input name="school" class="tw106 tw149 tw163 tw23 tw28 tw179" maxlength="200" placeholder="请输入学校全称"/>
+          <input name="school" class="tw106 tw149 tw163 tw23 tw28 tw179" maxlength="200" placeholder="请输入学校全称" />
         </view>
         <view wx:if="{{type==='creator'}}" class="tw40 tw42 tw53">
           <view class="tw49 tw184 tw190">学号（选填）</view>
-          <input name="studentId" class="tw106 tw149 tw163 tw23 tw28 tw179" maxlength="100" placeholder="可不填写"/>
+          <input name="studentId" class="tw106 tw149 tw163 tw23 tw28 tw179" maxlength="100" placeholder="可不填写" />
         </view>
       </view>
 
@@ -73,7 +85,12 @@
         <text class="tw99 tw173 tw191 tw166 stitch-symbol">shield</text>
         <view class="tw49 tw185 tw191">
           <view>隐私说明：身份与资质材料仅用于「红薯达人」平台合规审核，加密存储且不向第三方展示。</view>
-          <checkbox-group name="consent" class="tw112"><label class="tw40 tw87 tw58"><checkbox value="yes" color="#e11d48"/><text>我确认资料真实，并同意用于身份审核</text></label></checkbox-group>
+          <checkbox-group name="consent" class="tw112">
+            <label class="tw40 tw87 tw58">
+              <checkbox value="yes" color="#e11d48" />
+              <text>我确认资料真实，并同意用于身份审核</text>
+            </label>
+          </checkbox-group>
         </view>
       </view>
 

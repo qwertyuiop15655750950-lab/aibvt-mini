@@ -1,1 +1,46 @@
-<view class="biz-page"><block wx:if="{{config}}"><view class="biz-head">{{config.title}}</view><view class="biz-copy">{{config.intro}}</view><view class="biz-steps"><view wx:for="{{config.steps}}" wx:key="*this" class="biz-step">{{index+1}} · {{item}}</view></view><view wx:if="{{!enabled}}" class="biz-card"><view class="biz-title">即将开放</view><view class="biz-note">页面与流程已预留。开放后可在此办理并查询进度；当前填写内容不会上传或作为业务记录保存。</view></view><view class="biz-card"><view class="biz-title">办理说明</view><view class="biz-copy">{{config.notice}}</view></view><view wx:if="{{enabled && config.fields.length}}" class="biz-card"><view class="biz-title">{{config.formTitle}}</view><block wx:for="{{config.fields}}" wx:key="key"><view class="biz-label">{{item.label}}</view><textarea wx:if="{{item.multiline}}" class="biz-textarea" value="{{form[item.key]}}" data-key="{{item.key}}" bindinput="input" maxlength="1000"/><input wx:else class="biz-input" value="{{form[item.key]}}" data-key="{{item.key}}" bindinput="input" maxlength="120"/></block><view wx:if="{{config.feature==='resumes'}}" class="biz-note">简历附件上传将随后开放，支持格式与大小以平台规则为准。</view><button class="biz-btn" bindtap="submit" loading="{{busy}}" disabled="{{!enabled || !allowed || busy}}">{{enabled ? (config.submitLabel || '提交平台处理') : '提交暂未开放'}}</button></view><view wx:if="{{error}}" class="biz-error">{{error}}<button wx:if="{{enabled}}" class="biz-btn" bindtap="load">重新加载</button></view><view wx:if="{{message}}" class="biz-note">{{message}}</view><view class="biz-card"><view class="biz-title">业务记录</view><view wx:if="{{loading}}" class="biz-empty">加载中…</view><view wx:elif="{{!items.length}}" class="biz-empty">{{enabled ? '暂无可查看记录' : '开放后显示真实业务记录'}}</view><view wx:for="{{items}}" wx:key="id" class="biz-row"><view class="biz-title">{{item.title}}</view><text class="biz-tag">{{item.statusLabel}}</text><view class="biz-note">{{item.summary}}</view><view class="biz-actions"><button wx:for="{{item.actions}}" wx:for-item="action" wx:key="id" class="biz-btn" data-id="{{item.id}}" data-action="{{action.id}}" bindtap="action" disabled="{{busy}}">{{action.label}}</button></view></view><block wx:if="{{items.length}}"><view class="biz-label">处理说明</view><textarea class="biz-textarea" value="{{actionNote}}" bindinput="onNote" maxlength="500" placeholder="退回原因、对账差异或面试时间地点"/></block></view></block><view wx:else class="biz-error">{{error}}</view></view>
+<view class="biz-page">
+  <block wx:if="{{config}}">
+    <view class="biz-head">{{config.title}}</view>
+    <view class="biz-copy">{{config.intro}}</view>
+    <view class="biz-steps"><view wx:for="{{config.steps}}" wx:key="*this" class="biz-step">{{index+1}} · {{item}}</view></view>
+    <view wx:if="{{!enabled}}" class="biz-card">
+      <view class="biz-title">即将开放</view>
+      <view class="biz-note">页面与流程已预留。开放后可在此办理并查询进度；当前填写内容不会上传或作为业务记录保存。</view>
+    </view>
+    <view class="biz-card">
+      <view class="biz-title">办理说明</view>
+      <view class="biz-copy">{{config.notice}}</view>
+    </view>
+    <view wx:if="{{enabled && config.fields.length}}" class="biz-card">
+      <view class="biz-title">{{config.formTitle}}</view>
+      <block wx:for="{{config.fields}}" wx:key="key">
+        <view class="biz-label">{{item.label}}</view>
+        <textarea wx:if="{{item.multiline}}" class="biz-textarea" value="{{form[item.key]}}" data-key="{{item.key}}" bindinput="input" maxlength="1000" />
+        <input wx:else class="biz-input" value="{{form[item.key]}}" data-key="{{item.key}}" bindinput="input" maxlength="120" />
+      </block>
+      <view wx:if="{{config.feature==='resumes'}}" class="biz-note">简历附件上传将随后开放，支持格式与大小以平台规则为准。</view>
+      <button class="biz-btn" bindtap="submit" loading="{{busy}}" disabled="{{!enabled || !allowed || busy}}">{{enabled ? (config.submitLabel || '提交平台处理') : '提交暂未开放'}}</button>
+    </view>
+    <view wx:if="{{error}}" class="biz-error">
+      {{error}}
+      <button wx:if="{{enabled}}" class="biz-btn" bindtap="load">重新加载</button>
+    </view>
+    <view wx:if="{{message}}" class="biz-note">{{message}}</view>
+    <view class="biz-card">
+      <view class="biz-title">业务记录</view>
+      <view wx:if="{{loading}}" class="biz-empty">加载中…</view>
+      <view wx:elif="{{!items.length}}" class="biz-empty">{{enabled ? '暂无可查看记录' : '开放后显示真实业务记录'}}</view>
+      <view wx:for="{{items}}" wx:key="id" class="biz-row">
+        <view class="biz-title">{{item.title}}</view>
+        <text class="biz-tag">{{item.statusLabel}}</text>
+        <view class="biz-note">{{item.summary}}</view>
+        <view class="biz-actions"><button wx:for="{{item.actions}}" wx:for-item="action" wx:key="id" class="biz-btn" data-id="{{item.id}}" data-action="{{action.id}}" bindtap="action" disabled="{{busy}}">{{action.label}}</button></view>
+      </view>
+      <block wx:if="{{items.length}}">
+        <view class="biz-label">处理说明</view>
+        <textarea class="biz-textarea" value="{{actionNote}}" bindinput="onNote" maxlength="500" placeholder="退回原因、对账差异或面试时间地点" />
+      </block>
+    </view>
+  </block>
+  <view wx:else class="biz-error">{{error}}</view>
+</view>

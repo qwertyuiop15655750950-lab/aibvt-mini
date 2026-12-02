@@ -23,19 +23,41 @@ Page({
     groups: [],
   },
   async load(page, append = false) {
-    if (!append) this.setData({groups:[]})
-    const result=await list.load.call(this,page,append)
-    if(this._alive!==false && this.data.grouped) this.groupItems()
+    if (!append) this.setData({ groups: [] })
+    const result = await list.load.call(this, page, append)
+    if (this._alive !== false && this.data.grouped) this.groupItems()
     return result
   },
-  async onShow() { await this.load(1); if (this.data.grouped) this.groupItems() },
-  async onReachBottom() { if (!this.data.loading && this.data.more) { await this.load(this.data.page + 1, true); if (this.data.grouped) this.groupItems() } },
-  async search() { await baseSearch.call(this); if (this.data.grouped) this.groupItems() },
-  toggleGroup() { const grouped = !this.data.grouped; this.setData({ grouped }); if (grouped) this.groupItems() },
+  async onShow() {
+    await this.load(1)
+    if (this.data.grouped) this.groupItems()
+  },
+  async onReachBottom() {
+    if (!this.data.loading && this.data.more) {
+      await this.load(this.data.page + 1, true)
+      if (this.data.grouped) this.groupItems()
+    }
+  },
+  async search() {
+    await baseSearch.call(this)
+    if (this.data.grouped) this.groupItems()
+  },
+  toggleGroup() {
+    const grouped = !this.data.grouped
+    this.setData({ grouped })
+    if (grouped) this.groupItems()
+  },
   groupItems() {
     const byCls = {}
-    this.data.items.forEach(it => { const k = it.tierCls || 'none'; (byCls[k] = byCls[k] || []).push(it) })
-    const groups = GROUP_ORDER.filter(g => byCls[g.cls] && byCls[g.cls].length).map(g => ({ name: g.name, cls: g.cls, items: byCls[g.cls] }))
+    this.data.items.forEach((it) => {
+      const k = it.tierCls || 'none'
+      ;(byCls[k] = byCls[k] || []).push(it)
+    })
+    const groups = GROUP_ORDER.filter((g) => byCls[g.cls] && byCls[g.cls].length).map((g) => ({
+      name: g.name,
+      cls: g.cls,
+      items: byCls[g.cls],
+    }))
     if (byCls.none && byCls.none.length) groups.push({ name: '待分级', cls: '', items: byCls.none })
     this.setData({ groups })
   },
@@ -44,11 +66,20 @@ Page({
     this.setData({ [key]: Number(e.currentTarget.dataset.index) })
     return this.search()
   },
-  onSearch(e) { this.setData({ query: e.detail.value }); return this.search() },
-  onCity(e) { this.setData({ city: e.detail.value }); return this.search() },
+  onSearch(e) {
+    this.setData({ query: e.detail.value })
+    return this.search()
+  },
+  onCity(e) {
+    this.setData({ city: e.detail.value })
+    return this.search()
+  },
   openProfile(e) {
     const id = e.currentTarget.dataset.id
-    const item = this.data.items.find(x => String(x.id) === String(id))
-    if (item) wx.navigateTo({ url: '/pages/influencer-detail/influencer-detail?id=' + encodeURIComponent(item.id) })
-  }
+    const item = this.data.items.find((x) => String(x.id) === String(id))
+    if (item)
+      wx.navigateTo({
+        url: '/pages/influencer-detail/influencer-detail?id=' + encodeURIComponent(item.id),
+      })
+  },
 })

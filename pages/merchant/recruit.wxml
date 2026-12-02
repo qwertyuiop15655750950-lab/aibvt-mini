@@ -6,24 +6,65 @@
 </view>
 
 <view class="form-card">
-  <view class="field"><view class="label">标题 <text class="req">*</text></view><input class="input" data-key="title" value="{{form.title}}" bindinput="input" maxlength="100" /></view>
-  <view class="field"><view class="label">城市 <text class="req">*</text></view><input class="input" data-key="city" value="{{form.city}}" bindinput="input" maxlength="50" /></view>
-  <view class="field"><view class="label">地点 <text class="req">*</text></view><input class="input" data-key="place" value="{{form.place}}" bindinput="input" maxlength="100" /></view>
-  <view class="field"><view class="label">活动日期 <text class="req">*</text></view>
+  <view class="field">
+    <view class="label">
+      标题
+      <text class="req">*</text>
+    </view>
+    <input class="input" data-key="title" value="{{form.title}}" bindinput="input" maxlength="100" />
+  </view>
+  <view class="field">
+    <view class="label">
+      城市
+      <text class="req">*</text>
+    </view>
+    <input class="input" data-key="city" value="{{form.city}}" bindinput="input" maxlength="50" />
+  </view>
+  <view class="field">
+    <view class="label">
+      地点
+      <text class="req">*</text>
+    </view>
+    <input class="input" data-key="place" value="{{form.place}}" bindinput="input" maxlength="100" />
+  </view>
+  <view class="field">
+    <view class="label">
+      活动日期
+      <text class="req">*</text>
+    </view>
     <picker mode="date" value="{{form.eventAt}}" bindchange="pickDate"><view class="picker-box">{{form.eventAt||'选择日期'}} ▾</view></picker>
   </view>
-  <view class="field"><view class="label">活动说明</view><textarea class="textarea" data-key="content" value="{{form.content}}" bindinput="input" maxlength="500" /></view>
+  <view class="field">
+    <view class="label">活动说明</view>
+    <textarea class="textarea" data-key="content" value="{{form.content}}" bindinput="input" maxlength="500" />
+  </view>
 
-  <view class="field"><view class="label">需要人数</view>
+  <view class="field">
+    <view class="label">需要人数</view>
     <view class="row4">
-      <view class="mini-field"><view class="mini-label">出镜</view><input class="input" type="number" data-key="needCamera" value="{{form.needCamera}}" bindinput="input" /></view>
-      <view class="mini-field"><view class="mini-label">直播</view><input class="input" type="number" data-key="needLive" value="{{form.needLive}}" bindinput="input" /></view>
-      <view class="mini-field"><view class="mini-label">笔记</view><input class="input" type="number" data-key="needNote" value="{{form.needNote}}" bindinput="input" /></view>
-      <view class="mini-field"><view class="mini-label">素人</view><input class="input" type="number" data-key="needAmateur" value="{{form.needAmateur}}" bindinput="input" /></view>
+      <view class="mini-field">
+        <view class="mini-label">出镜</view>
+        <input class="input" type="number" data-key="needCamera" value="{{form.needCamera}}" bindinput="input" />
+      </view>
+      <view class="mini-field">
+        <view class="mini-label">直播</view>
+        <input class="input" type="number" data-key="needLive" value="{{form.needLive}}" bindinput="input" />
+      </view>
+      <view class="mini-field">
+        <view class="mini-label">笔记</view>
+        <input class="input" type="number" data-key="needNote" value="{{form.needNote}}" bindinput="input" />
+      </view>
+      <view class="mini-field">
+        <view class="mini-label">素人</view>
+        <input class="input" type="number" data-key="needAmateur" value="{{form.needAmateur}}" bindinput="input" />
+      </view>
     </view>
   </view>
 
-  <view class="field"><view class="label">招募费用（元/人）</view><input class="input" type="number" data-key="feePerPerson" value="{{form.feePerPerson}}" bindinput="input" /></view>
+  <view class="field">
+    <view class="label">招募费用（元/人）</view>
+    <input class="input" type="number" data-key="feePerPerson" value="{{form.feePerPerson}}" bindinput="input" />
+  </view>
 
   <view class="error" wx:if="{{error}}">{{error}}</view>
   <button class="submit" bindtap="submit" loading="{{busy}}" disabled="{{busy}}">发布</button>

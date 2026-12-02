@@ -2,7 +2,8 @@
   <view class="tw168 tw199 tw220 tw17 tw24 tw28 stitch-header">
     <view class="tw80 tw152 tw40 tw87 tw91">
       <navigator class="tw215 tw80 tw84 tw87 tw190" open-type="navigateBack" url="/pages/roles/roles">返回</navigator>
-      <view class="tw51 tw196 tw190">代理商工作台</view><view class="tw215"></view>
+      <view class="tw51 tw196 tw190">代理商工作台</view>
+      <view class="tw215"></view>
     </view>
   </view>
   <view class="tw152 tw142 tw40 tw42 tw56">
@@ -11,7 +12,10 @@
     <view wx:if="{{error}}" class="tw186">{{error}}</view>
     <view wx:if="{{message}}" class="tw189">{{message}}</view>
     <button wx:if="{{error && !allowed}}" bindtap="load">重试</button>
-    <block wx:if="{{allowed}}"><navigator wx:if="{{features.orders}}" class="tw188 tw143" url="/pages/business/business?mode=orders">合作订单 ›</navigator><navigator wx:if="{{features.settlements}}" class="tw188 tw143" url="/pages/business/business?mode=settlements">月度对账 ›</navigator><navigator wx:if="{{features.recruiting}}" class="tw188 tw143" url="/pages/business/business?mode=recruiting">招聘投递管理 ›</navigator>
+    <block wx:if="{{allowed}}">
+      <navigator wx:if="{{features.orders}}" class="tw188 tw143" url="/pages/business/business?mode=orders">合作订单 ›</navigator>
+      <navigator wx:if="{{features.settlements}}" class="tw188 tw143" url="/pages/business/business?mode=settlements">月度对账 ›</navigator>
+      <navigator wx:if="{{features.recruiting}}" class="tw188 tw143" url="/pages/business/business?mode=recruiting">招聘投递管理 ›</navigator>
       <view class="tw17 tw163 tw122 tw40 tw42 tw58">
         <view class="tw197">会员等级：{{tierName || '未设置'}}</view>
         <view wx:for="{{rights}}" wx:key="*this" class="tw179">{{item}}</view>
@@ -23,11 +27,21 @@
       <view wx:for="{{items}}" wx:key="id" class="tw17 tw163 tw122 tw40 tw42 tw58">
         <view class="tw197">{{item.businessName || item.school || item.realName}}</view>
         <view class="tw179">{{item.memberType === 'merchant' ? '企业申请' : '老师申请'}} · {{item.realName}}</view>
-        <view class="tw40 tw43 tw58"><button wx:for="{{item.files}}" wx:for-item="material" wx:key="key" size="mini"
-          data-id="{{item.id}}" data-key="{{material.key}}" bindtap="file">{{material.label}}</button></view>
+        <view class="tw40 tw43 tw58"><button wx:for="{{item.files}}" wx:for-item="material" wx:key="key" size="mini" data-id="{{item.id}}" data-key="{{material.key}}" bindtap="file">{{material.label}}</button></view>
         <form data-id="{{item.id}}" bindsubmit="review" class="tw40 tw42 tw58">
           <radio-group name="decision" class="tw40 tw43 tw58">
-            <label><radio value="approved" />通过</label><label><radio value="rejected" />驳回</label><label><radio value="needs_info" />补资料</label>
+            <label>
+              <radio value="approved" />
+              通过
+            </label>
+            <label>
+              <radio value="rejected" />
+              驳回
+            </label>
+            <label>
+              <radio value="needs_info" />
+              补资料
+            </label>
           </radio-group>
           <input name="note" class="tw106 tw149 tw163 tw16" placeholder="驳回或补资料时填写说明" maxlength="500" />
           <button form-type="submit" class="tw13 tw187 tw163" disabled="{{saving}}">保存审核</button>
@@ -36,7 +50,8 @@
       <view class="tw197">我的招募</view>
       <view wx:if="{{!recruits.length}}" class="tw191">暂无招募</view>
       <view wx:for="{{recruits}}" wx:key="id" class="tw17 tw163 tw122">
-        <view class="tw197">{{item.title}}</view><view class="tw179">{{item.label}} · {{item.city}}</view>
+        <view class="tw197">{{item.title}}</view>
+        <view class="tw179">{{item.label}} · {{item.city}}</view>
         <view wx:if="{{item.feePerPerson != null}}">招募费用：{{item.feePerPerson}} 元/人</view>
       </view>
       <view class="tw197">脱敏达人库</view>

@@ -9,7 +9,10 @@
 
 <view class="wrap">
   <view wx:if="{{loading}}" class="empty">公告加载中…</view>
-  <view wx:elif="{{error}}" class="error">{{error}}<button bindtap="retry">重新加载</button></view>
+  <view wx:elif="{{error}}" class="error">
+    {{error}}
+    <button bindtap="retry">重新加载</button>
+  </view>
   <view wx:elif="{{!items.length}}" class="empty">暂无已发布公告</view>
   <view wx:else class="notice-list">
     <view class="notice" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail" hover-class="notice-press">

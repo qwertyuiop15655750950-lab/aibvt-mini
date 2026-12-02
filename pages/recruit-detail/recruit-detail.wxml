@@ -2,12 +2,16 @@
   <view class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header">
     <view class="tw80 tw152 tw40 tw87 tw91">
       <navigator class="tw215 tw80 tw0 tw84 tw87 tw92 tw190" url="/pages/recruits/recruits" open-type="switchTab"><text class="tw99 tw175 stitch-symbol">arrow_back_ios_new</text></navigator>
-      <view class="tw51 tw196 tw190">{{enroll ? '达人入驻申请' : isJob ? '岗位详情' : '招募详情'}}</view><view class="tw215"></view>
+      <view class="tw51 tw196 tw190">{{enroll ? '达人入驻申请' : isJob ? '岗位详情' : '招募详情'}}</view>
+      <view class="tw215"></view>
     </view>
   </view>
 
   <view wx:if="{{loading}}" class="empty" style="text-align:center;padding:60rpx">详情加载中…</view>
-  <view wx:elif="{{error}}" class="empty" style="text-align:center;padding:60rpx">{{error}}<button bindtap="retry">重新加载</button></view>
+  <view wx:elif="{{error}}" class="empty" style="text-align:center;padding:60rpx">
+    {{error}}
+    <button bindtap="retry">重新加载</button>
+  </view>
 
   <view wx:elif="{{isJob && job}}" style="padding:28rpx 40rpx 160rpx">
     <view class="job-card">
@@ -33,23 +37,48 @@
       </view>
       <view class="p" style="color:#3D3D3D">{{job.company || '红薯达人合作企业'}}</view>
       <view class="rc-meta">
-        <view><text class="k">城市</text><text class="v">{{job.city || '待确认'}}</text></view>
-        <view><text class="k">时间</text><text class="v">{{job.dateText || '待确认'}}</text></view>
-        <view><text class="k">地点</text><text class="v">{{job.place || '待确认'}}</text></view>
-        <view><text class="k">形式</text><text class="v">{{job.platform || job.track || '图文 / 短视频'}}</text></view>
+        <view>
+          <text class="k">城市</text>
+          <text class="v">{{job.city || '待确认'}}</text>
+        </view>
+        <view>
+          <text class="k">时间</text>
+          <text class="v">{{job.dateText || '待确认'}}</text>
+        </view>
+        <view>
+          <text class="k">地点</text>
+          <text class="v">{{job.place || '待确认'}}</text>
+        </view>
+        <view>
+          <text class="k">形式</text>
+          <text class="v">{{job.platform || job.track || '图文 / 短视频'}}</text>
+        </view>
       </view>
       <view class="rc-desc">{{job.detail || '企业将在审核通过后提供完整合作要求。'}}</view>
-      <view class="rc-total">共需 <text class="need">{{job.need || 0}} 位</text> · 已报 {{job.got || 0}} 人 · 还差 {{job.left}} 位</view>
+      <view class="rc-total">
+        共需
+        <text class="need">{{job.need || 0}} 位</text>
+        · 已报 {{job.got || 0}} 人 · 还差 {{job.left}} 位
+      </view>
       <view class="bar"><view class="bar-i" style="width:{{job.percent}}%"></view></view>
       <block wx:for="{{job.quota}}" wx:for-item="q" wx:key="label">
         <view class="quota-row">
           <text class="tag-dot {{q.dot}} {{q.dot==='off'?'off':'on'}}">{{q.ch}}</text>
           <text class="q-label">{{q.label}}</text>
-          <text class="q-nums">需要 <text class="b">{{q.need}} 位</text> · 已招募 {{q.got}} 位 · 还差 {{q.left}} 位</text>
+          <text class="q-nums">
+            需要
+            <text class="b">{{q.need}} 位</text>
+            · 已招募 {{q.got}} 位 · 还差 {{q.left}} 位
+          </text>
         </view>
       </block>
       <view class="rc-foot">
-        <view class="rc-fee" wx:if="{{job.fee != null}}">¥<text class="n">{{job.fee}}</text> 元 / 人<text wx:if="{{job.totalFee != null}}"> · 本场费用合计 ¥{{job.totalFee}}（按需招满计）</text></view>
+        <view class="rc-fee" wx:if="{{job.fee != null}}">
+          ¥
+          <text class="n">{{job.fee}}</text>
+          元 / 人
+          <text wx:if="{{job.totalFee != null}}">· 本场费用合计 ¥{{job.totalFee}}（按需招满计）</text>
+        </view>
         <view class="rc-fee" wx:else>费用由企业审核后确认</view>
       </view>
     </view>
@@ -70,10 +99,15 @@
 
   <view wx:if="{{showApply}}" bindtap="closeApply" class="tw39 tw85 tw222 tw10 tw40 tw88 tw92">
     <view catchtap="noop" class="tw217 tw103 tw17 tw164 tw125 tw133 tw40 tw42 tw57">
-      <view class="tw40 tw87 tw91"><view class="tw51 tw196 tw190">分步报名（第 {{step}}/4 步）</view><button bindtap="closeApply" class="tw214 tw79 tw163 tw23 tw28 tw84 tw87 tw92"><text class="tw99 tw173 stitch-symbol">close</text></button></view>
+      <view class="tw40 tw87 tw91">
+        <view class="tw51 tw196 tw190">分步报名（第 {{step}}/4 步）</view>
+        <button bindtap="closeApply" class="tw214 tw79 tw163 tw23 tw28 tw84 tw87 tw92"><text class="tw99 tw173 stitch-symbol">close</text></button>
+      </view>
       <view class="tw61 tw64 tw54">
-        <view class="tw68 tw161 {{step >= 1 ? 'tw6' : 'tw12'}}"></view><view class="tw68 tw161 {{step >= 2 ? 'tw6' : 'tw12'}}"></view>
-        <view class="tw68 tw161 {{step >= 3 ? 'tw6' : 'tw12'}}"></view><view class="tw68 tw161 {{step >= 4 ? 'tw6' : 'tw12'}}"></view>
+        <view class="tw68 tw161 {{step >= 1 ? 'tw6' : 'tw12'}}"></view>
+        <view class="tw68 tw161 {{step >= 2 ? 'tw6' : 'tw12'}}"></view>
+        <view class="tw68 tw161 {{step >= 3 ? 'tw6' : 'tw12'}}"></view>
+        <view class="tw68 tw161 {{step >= 4 ? 'tw6' : 'tw12'}}"></view>
       </view>
 
       <view wx:if="{{step === 1}}" class="st-form-row">
@@ -81,17 +115,46 @@
         <input bindinput="onCity" value="{{city}}" class="st-input" placeholder="所在城市" />
         <picker mode="selector" range="{{trackNames}}" value="{{track}}" bindchange="selectTrack" style="margin-top:24rpx"><view class="st-select" style="display:flex;align-items:center">内容赛道：{{trackNames[track]}}</view></picker>
         <checkbox-group bindchange="toggleTag" class="tw40 tw43 tw58" style="margin-top:24rpx">
-          <label class="tw123 tw163 tw23 tw28"><checkbox value="note" checked="{{tagNote}}" />图文</label>
-          <label class="tw123 tw163 tw23 tw28"><checkbox value="camera" checked="{{tagCamera}}" />短视频</label>
-          <label class="tw123 tw163 tw23 tw28"><checkbox value="live" checked="{{tagLive}}" />直播</label>
+          <label class="tw123 tw163 tw23 tw28">
+            <checkbox value="note" checked="{{tagNote}}" />
+            图文
+          </label>
+          <label class="tw123 tw163 tw23 tw28">
+            <checkbox value="camera" checked="{{tagCamera}}" />
+            短视频
+          </label>
+          <label class="tw123 tw163 tw23 tw28">
+            <checkbox value="live" checked="{{tagLive}}" />
+            直播
+          </label>
         </checkbox-group>
       </view>
 
-      <view wx:if="{{step === 2}}" class="st-form-row"><view class="st-label">步骤 2：填写联系资料</view><input bindinput="onWx" value="{{applyWx}}" class="st-input" placeholder="微信号（仅用于站内审核）" /><input bindinput="onPhone" value="{{applyPhone}}" type="number" maxlength="11" class="st-input" style="margin-top:24rpx" placeholder="联系手机号" /></view>
-      <view wx:if="{{step === 3}}" class="st-form-row"><view class="st-label">步骤 3：补充内容账号</view><input bindinput="onAccountName" value="{{applyAccountName}}" class="st-input" placeholder="小红书/抖音/视频号账号名称" /><input bindinput="onWorks" value="{{applyWorks}}" class="st-input" style="margin-top:24rpx" placeholder="作品主页链接（https://）" /></view>
-      <view wx:if="{{step === 4}}" class="st-form-row"><view class="st-label">步骤 4：确认报名信息</view><view class="tw47 tw179 tw191">{{city}} · {{trackNames[track]}} · {{applyPhone}}</view><view class="tw47 tw179 tw191">{{enroll ? '审核通过后请到「我的协议」签署。' : '提交后可在「我的」查看进度。'}}</view></view>
+      <view wx:if="{{step === 2}}" class="st-form-row">
+        <view class="st-label">步骤 2：填写联系资料</view>
+        <input bindinput="onWx" value="{{applyWx}}" class="st-input" placeholder="微信号（仅用于站内审核）" />
+        <input bindinput="onPhone" value="{{applyPhone}}" type="number" maxlength="11" class="st-input" style="margin-top:24rpx" placeholder="联系手机号" />
+      </view>
+      <view wx:if="{{step === 3}}" class="st-form-row">
+        <view class="st-label">步骤 3：补充内容账号</view>
+        <input bindinput="onAccountName" value="{{applyAccountName}}" class="st-input" placeholder="小红书/抖音/视频号账号名称" />
+        <input bindinput="onWorks" value="{{applyWorks}}" class="st-input" style="margin-top:24rpx" placeholder="作品主页链接（https://）" />
+      </view>
+      <view wx:if="{{step === 4}}" class="st-form-row">
+        <view class="st-label">步骤 4：确认报名信息</view>
+        <view class="tw47 tw179 tw191">{{city}} · {{trackNames[track]}} · {{applyPhone}}</view>
+        <view class="tw47 tw179 tw191">{{enroll ? '审核通过后请到「我的协议」签署。' : '提交后可在「我的」查看进度。'}}</view>
+      </view>
 
-<view wx:if="{{step === 4}}"><navigator class="biz-link" url="/pages/platform-rules/platform-rules">阅读五条内容创作规则 ›</navigator><checkbox-group bindchange="acceptRules"><label class="biz-note"><checkbox value="agree" checked="{{rulesAccepted}}"/>我已阅读并同意平台创作规则</label></checkbox-group></view>
+      <view wx:if="{{step === 4}}">
+        <navigator class="biz-link" url="/pages/platform-rules/platform-rules">阅读五条内容创作规则 ›</navigator>
+        <checkbox-group bindchange="acceptRules">
+          <label class="biz-note">
+            <checkbox value="agree" checked="{{rulesAccepted}}" />
+            我已阅读并同意平台创作规则
+          </label>
+        </checkbox-group>
+      </view>
       <view wx:if="{{submitError}}" class="tw47 tw179 tw190">{{submitError}}</view>
       <view class="tw40 tw58">
         <button wx:if="{{step > 1}}" bindtap="prevStep" class="st-btn ghost">上一步</button>

@@ -19,8 +19,14 @@
   </scroll-view>
 
   <view style="padding:8rpx 40rpx 80rpx">
-    <view wx:if="{{loading}}" style="padding:8rpx 40rpx"><view class="skel"></view><view class="skel"></view></view>
-    <view wx:elif="{{error}}" class="empty" style="text-align:center">{{error}}<button bindtap="retry">重新加载</button></view>
+    <view wx:if="{{loading}}" style="padding:8rpx 40rpx">
+      <view class="skel"></view>
+      <view class="skel"></view>
+    </view>
+    <view wx:elif="{{error}}" class="empty" style="text-align:center">
+      {{error}}
+      <button bindtap="retry">重新加载</button>
+    </view>
     <view wx:elif="{{!visibleItems.length}}" class="empty" style="text-align:center">已加载内容无匹配结果</view>
     <block wx:else>
       <block wx:for="{{visibleItems}}" wx:key="id">
@@ -30,22 +36,44 @@
             <text class="rc-status {{item.statusClass}}">{{item.statusLabel || item.status || '招聘中'}}</text>
           </view>
           <view class="rc-meta">
-            <view wx:if="{{item.city}}"><text class="k">城市</text><text class="v">{{item.city}}</text></view>
-            <view wx:if="{{item.dateText}}"><text class="k">时间</text><text class="v">{{item.dateText}}</text></view>
-            <view wx:if="{{item.place}}"><text class="k">地点</text><text class="v">{{item.place}}</text></view>
+            <view wx:if="{{item.city}}">
+              <text class="k">城市</text>
+              <text class="v">{{item.city}}</text>
+            </view>
+            <view wx:if="{{item.dateText}}">
+              <text class="k">时间</text>
+              <text class="v">{{item.dateText}}</text>
+            </view>
+            <view wx:if="{{item.place}}">
+              <text class="k">地点</text>
+              <text class="v">{{item.place}}</text>
+            </view>
           </view>
           <view wx:if="{{item.detail}}" class="rc-desc">{{item.detail}}</view>
-          <view class="rc-total">共需 <text class="need">{{item.need}} 位</text> · 已招募 {{item.got}} 位 · 还差 {{item.left}} 位</view>
+          <view class="rc-total">
+            共需
+            <text class="need">{{item.need}} 位</text>
+            · 已招募 {{item.got}} 位 · 还差 {{item.left}} 位
+          </view>
           <view class="bar"><view class="bar-i" style="width:{{item.percent}}%"></view></view>
           <block wx:for="{{item.quota}}" wx:for-item="q" wx:key="label">
             <view class="quota-row">
               <text class="tag-dot {{q.dot}} {{q.dot==='off'?'off':'on'}}">{{q.ch}}</text>
               <text class="q-label">{{q.label}}</text>
-              <text class="q-nums">需要 <text class="b">{{q.need}} 位</text> · 已招募 {{q.got}} 位 · 还差 {{q.left}} 位</text>
+              <text class="q-nums">
+                需要
+                <text class="b">{{q.need}} 位</text>
+                · 已招募 {{q.got}} 位 · 还差 {{q.left}} 位
+              </text>
             </view>
           </block>
           <view class="rc-foot">
-            <view class="rc-fee" wx:if="{{item.fee !== null}}">¥<text class="n">{{item.fee}}</text> 元 / 人<text wx:if="{{item.totalFee !== null}}"> · 合计 ¥{{item.totalFee}}</text></view>
+            <view class="rc-fee" wx:if="{{item.fee !== null}}">
+              ¥
+              <text class="n">{{item.fee}}</text>
+              元 / 人
+              <text wx:if="{{item.totalFee !== null}}">· 合计 ¥{{item.totalFee}}</text>
+            </view>
             <view class="rc-fee" wx:else>费用待确认</view>
             <button bindtap="detail" data-i="{{index}}" class="rc-apply" hover-class="btn-press">查看详情</button>
           </view>

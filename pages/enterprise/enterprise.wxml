@@ -2,19 +2,24 @@
   <view class="tw168 tw199 tw220 tw17 tw24 tw28 stitch-header">
     <view class="tw80 tw152 tw40 tw87 tw91">
       <navigator class="tw215 tw80 tw84 tw87 tw190" open-type="navigateBack" url="/pages/roles/roles">返回</navigator>
-      <view class="tw51 tw196 tw190">企业工作台</view><view class="tw215"></view>
+      <view class="tw51 tw196 tw190">企业工作台</view>
+      <view class="tw215"></view>
     </view>
   </view>
   <view class="tw152 tw142 tw40 tw42 tw56">
     <view wx:if="{{busy}}">正在读取…</view>
     <view wx:if="{{identity}}" class="tw17 tw163 tw122">
-      <view class="tw197">{{company || '企业身份'}}</view><view class="tw179">{{identity}}</view>
+      <view class="tw197">{{company || '企业身份'}}</view>
+      <view class="tw179">{{identity}}</view>
       <navigator wx:if="{{!allowed && !busy}}" url="/pages/roles/roles" open-type="navigateBack" class="tw188">查看身份申请</navigator>
     </view>
     <view wx:if="{{error}}" class="tw186">{{error}}</view>
     <view wx:if="{{message}}" class="tw189">{{message}}</view>
     <button wx:if="{{error && !allowed}}" bindtap="load">重试</button>
-    <block wx:if="{{allowed}}"><navigator wx:if="{{features.orders}}" class="tw188 tw143" url="/pages/business/business?mode=orders">合作订单 ›</navigator><navigator wx:if="{{features.settlements}}" class="tw188 tw143" url="/pages/business/business?mode=settlements">月度对账 ›</navigator><navigator wx:if="{{features.recruiting}}" class="tw188 tw143" url="/pages/business/business?mode=recruiting">收到的简历与面试邀约 ›</navigator>
+    <block wx:if="{{allowed}}">
+      <navigator wx:if="{{features.orders}}" class="tw188 tw143" url="/pages/business/business?mode=orders">合作订单 ›</navigator>
+      <navigator wx:if="{{features.settlements}}" class="tw188 tw143" url="/pages/business/business?mode=settlements">月度对账 ›</navigator>
+      <navigator wx:if="{{features.recruiting}}" class="tw188 tw143" url="/pages/business/business?mode=recruiting">收到的简历与面试邀约 ›</navigator>
       <view class="tw61 tw62 tw58">
         <navigator class="tw105 tw123 tw163 tw13 tw187 tw180" url="/pages/merchant/recruit">发布达人招募</navigator>
         <button class="tw106 tw163 tw17 tw190 tw217" bindtap="toggleJob">创建招聘岗位</button>
@@ -35,13 +40,15 @@
       <view class="tw197">我的招募</view>
       <view wx:if="{{!recruits.length}}" class="tw191">暂无招募</view>
       <view wx:for="{{recruits}}" wx:key="id" class="tw17 tw163 tw122">
-        <view class="tw197">{{item.title}}</view><view class="tw179">{{item.label}} · {{item.city}}</view>
+        <view class="tw197">{{item.title}}</view>
+        <view class="tw179">{{item.label}} · {{item.city}}</view>
         <view wx:if="{{item.feePerPerson != null}}">招募费用：{{item.feePerPerson}} 元/人</view>
       </view>
       <view class="tw197">我的招聘岗位</view>
       <view wx:if="{{!jobs.length}}" class="tw191">暂无岗位</view>
       <view wx:for="{{jobs}}" wx:key="id" class="tw17 tw163 tw122">
-        <view class="tw197">{{item.title}}</view><view class="tw179">{{item.label}}</view>
+        <view class="tw197">{{item.title}}</view>
+        <view class="tw179">{{item.label}}</view>
         <view wx:if="{{item.hourlyPay != null}}">时薪：{{item.hourlyPay}} 元/小时</view>
         <view wx:if="{{item.monthlyPay != null}}">月薪：{{item.monthlyPay}} 元/月</view>
         <view wx:if="{{item.reviewNote}}" class="tw186">审核说明：{{item.reviewNote}}</view>

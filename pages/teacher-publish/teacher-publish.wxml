@@ -2,7 +2,8 @@
   <view class="tw168 tw199 tw220 tw17 tw24 tw28 stitch-header">
     <view class="tw80 tw152 tw40 tw87 tw91">
       <navigator class="tw215 tw80 tw84 tw87 tw190" open-type="navigateBack" url="/pages/teacher/teacher">返回</navigator>
-      <view class="tw51 tw196 tw190">编辑课程</view><view class="tw215"></view>
+      <view class="tw51 tw196 tw190">编辑课程</view>
+      <view class="tw215"></view>
     </view>
   </view>
   <view class="tw152 tw142 tw40 tw42 tw56">

@@ -1,5 +1,13 @@
 <view class="membership-page">
-  <view style="padding-top:{{navTop}}px!important" class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header"><view style="height:{{navHeight}}px;padding-left:{{navReserve}}px;padding-right:{{navReserve}}px" class="tw80 tw152 tw40 tw87 tw92 membership-navbar"><button class="membership-back" bindtap="goBack" aria-label="返回上一页"><view class="membership-back-arrow"></view><text>返回</text></button><view class="tw51 tw196 tw190">会员等级</view></view></view>
+  <view style="padding-top:{{navTop}}px!important" class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header">
+    <view style="height:{{navHeight}}px;padding-left:{{navReserve}}px;padding-right:{{navReserve}}px" class="tw80 tw152 tw40 tw87 tw92 membership-navbar">
+      <button class="membership-back" bindtap="goBack" aria-label="返回上一页">
+        <view class="membership-back-arrow"></view>
+        <text>返回</text>
+      </button>
+      <view class="tw51 tw196 tw190">会员等级</view>
+    </view>
+  </view>
   <view class="page-hero anim-in">
     <view class="h1">会员等级</view>
     <view class="p">
@@ -15,7 +23,10 @@
       <view class="st-sub" style="margin-top:8rpx">{{tierName ? '等级与权益由平台核定，如有变动以平台确认为准。' : '未登录或非代理账号时不显示等级，可先查看下方三档说明。'}}</view>
     </view>
     <view wx:for="{{tiers}}" wx:key="key" class="st-card membership-card membership-{{item.key}} anim-in">
-      <view class="st-head"><view class="st-title">{{item.name}}</view><text wx:if="{{tierName===item.name}}" class="tier tier-3">当前等级</text></view>
+      <view class="st-head">
+        <view class="st-title">{{item.name}}</view>
+        <text wx:if="{{tierName===item.name}}" class="tier tier-3">当前等级</text>
+      </view>
       <view style="margin-top:20rpx">
         <view wx:for="{{item.rights}}" wx:for-item="r" wx:key="*this" class="st-sub" style="margin-top:8rpx">· {{r}}</view>
       </view>

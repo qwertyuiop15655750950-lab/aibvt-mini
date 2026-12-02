@@ -1,7 +1,16 @@
 <view>
-  <view class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header"><view class="tw80 tw152 tw40 tw87 tw91"><navigator class="tw215 tw80 tw0 tw84 tw87 tw92 tw190" url="/pages/influencers/influencers" open-type="switchTab"><text class="tw99 tw175 stitch-symbol">arrow_back_ios_new</text></navigator><view class="tw51 tw196 tw190">达人资料</view><view class="tw215"></view></view></view>
+  <view class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header">
+    <view class="tw80 tw152 tw40 tw87 tw91">
+      <navigator class="tw215 tw80 tw0 tw84 tw87 tw92 tw190" url="/pages/influencers/influencers" open-type="switchTab"><text class="tw99 tw175 stitch-symbol">arrow_back_ios_new</text></navigator>
+      <view class="tw51 tw196 tw190">达人资料</view>
+      <view class="tw215"></view>
+    </view>
+  </view>
   <view wx:if="{{loading}}" class="empty" style="text-align:center;padding:60rpx">达人资料加载中…</view>
-  <view wx:elif="{{error}}" class="empty" style="text-align:center;padding:60rpx">{{error}}<button bindtap="retry">重试</button></view>
+  <view wx:elif="{{error}}" class="empty" style="text-align:center;padding:60rpx">
+    {{error}}
+    <button bindtap="retry">重试</button>
+  </view>
   <view wx:elif="{{item}}" style="padding:28rpx 40rpx 160rpx">
     <view class="talent-card" style="margin:0">
       <view class="talent-left">
@@ -16,7 +25,11 @@
         </view>
       </view>
       <view class="talent-body">
-        <view class="h3">{{item.title}}<text class="plat {{item.isXhs?'xhs':''}}">{{item.platform}}</text><text wx:if="{{item.tierName}}" class="tier {{item.tierCls}}">{{item.tierName}}</text></view>
+        <view class="h3">
+          {{item.title}}
+          <text class="plat {{item.isXhs?'xhs':''}}">{{item.platform}}</text>
+          <text wx:if="{{item.tierName}}" class="tier {{item.tierCls}}">{{item.tierName}}</text>
+        </view>
         <view class="meta">{{item.metaText || '资料待补充'}}</view>
         <view wx:if="{{item.work}}" class="work">{{item.work}}</view>
         <view class="src-line {{item.hasSource?'':'none'}}">{{item.srcText}}</view>
@@ -25,8 +38,14 @@
     <view class="st-card">
       <view class="st-head"><view class="st-title">公开资料</view></view>
       <view style="display:flex;gap:32rpx">
-        <view style="flex:1"><view style="font-size:34rpx;font-weight:800">{{item.followerText}}</view><view class="st-sub">粉丝数</view></view>
-        <view style="flex:1"><view style="font-size:34rpx;font-weight:800">{{item.dotNote?'图文':item.dotCamera?'短视频':item.dotLive?'直播':'待补充'}}</view><view class="st-sub">内容类型</view></view>
+        <view style="flex:1">
+          <view style="font-size:34rpx;font-weight:800">{{item.followerText}}</view>
+          <view class="st-sub">粉丝数</view>
+        </view>
+        <view style="flex:1">
+          <view style="font-size:34rpx;font-weight:800">{{item.dotNote?'图文':item.dotCamera?'短视频':item.dotLive?'直播':'待补充'}}</view>
+          <view class="st-sub">内容类型</view>
+        </view>
       </view>
       <view wx:if="{{item.work}}" style="margin-top:28rpx">
         <view class="st-title" style="font-size:28rpx">代表作品</view>

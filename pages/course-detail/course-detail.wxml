@@ -1,27 +1,48 @@
 <view class="tw109 tw217 tw103 tw115 tw16 tw40 tw42 tw130">
-  <view class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header"><view class="tw80 tw152 tw40 tw87 tw91"><navigator class="tw215 tw80 tw0 tw84 tw87 tw92 tw190" url="/pages/courses/courses" open-type="switchTab"><text class="tw99 tw175 stitch-symbol">arrow_back_ios_new</text></navigator><view class="tw51 tw196 tw190">课程详情</view><view class="tw215"></view></view></view>
+  <view class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header">
+    <view class="tw80 tw152 tw40 tw87 tw91">
+      <navigator class="tw215 tw80 tw0 tw84 tw87 tw92 tw190" url="/pages/courses/courses" open-type="switchTab"><text class="tw99 tw175 stitch-symbol">arrow_back_ios_new</text></navigator>
+      <view class="tw51 tw196 tw190">课程详情</view>
+      <view class="tw215"></view>
+    </view>
+  </view>
   <view wx:if="{{loading}}" class="tw152 tw142 tw180 tw191">课程加载中…</view>
-  <view wx:elif="{{error}}" class="tw152 tw142 tw40 tw42 tw57 tw180"><view class="tw47 tw179 tw186">{{error}}</view><button bindtap="retry" class="tw105 tw149 tw163 tw13 tw187">重新加载</button></view>
+  <view wx:elif="{{error}}" class="tw152 tw142 tw40 tw42 tw57 tw180">
+    <view class="tw47 tw179 tw186">{{error}}</view>
+    <button bindtap="retry" class="tw105 tw149 tw163 tw13 tw187">重新加载</button>
+  </view>
   <view wx:elif="{{course}}" class="tw40 tw42 tw56">
     <image class="tw217 tw5 tw116" src="{{course.coverUrl || '/assets/stitch/05-0.jpg'}}" mode="aspectFill"></image>
     <view class="tw152 tw40 tw42 tw56">
       <view class="tw17 tw23 tw28 tw163 tw122 tw40 tw42 tw58">
-        <view class="tw40 tw87 tw58"><view class="tw150 tw153 tw160 tw14 tw188 tw49 tw185">{{course.categoryName}}</view><view class="tw150 tw153 tw160 tw15 tw189 tw49 tw185">已发布</view></view>
+        <view class="tw40 tw87 tw58">
+          <view class="tw150 tw153 tw160 tw14 tw188 tw49 tw185">{{course.categoryName}}</view>
+          <view class="tw150 tw153 tw160 tw15 tw189 tw49 tw185">已发布</view>
+        </view>
         <view class="tw48 tw182 tw190">{{course.title}}</view>
         <view class="tw49 tw184 tw191 tw169">{{course.teacher ? '讲师：' + course.teacher + ' · ' : ''}}{{course.diff}}{{course.durationMin ? ' · ' + course.durationMin + ' 分钟' : ''}}</view>
         <view wx:if="{{course.summary}}" class="tw47 tw179 tw190 tw144 tw30 tw28">{{course.summary}}</view>
       </view>
       <view class="tw17 tw23 tw28 tw163 tw122 tw40 tw42 tw57">
-        <view class="tw40 tw87 tw91"><view class="tw51 tw197 tw190">课程目录</view><view class="tw49 tw185 tw191">{{course.lessons.length}} 课时</view></view>
+        <view class="tw40 tw87 tw91">
+          <view class="tw51 tw197 tw190">课程目录</view>
+          <view class="tw49 tw185 tw191">{{course.lessons.length}} 课时</view>
+        </view>
         <view wx:if="{{progress !== null}}" class="tw49 tw185 tw191">已完成 {{progress}} / {{course.lessons.length}} 课时</view>
-        <view wx:elif="{{progressError}}" class="tw49 tw185 tw191">{{progressError}}<button bindtap="retry">重试同步</button></view>
+        <view wx:elif="{{progressError}}" class="tw49 tw185 tw191">
+          {{progressError}}
+          <button bindtap="retry">重试同步</button>
+        </view>
         <button wx:for="{{course.lessons}}" wx:key="id" bindtap="openLesson" data-index="{{index}}" class="tw106 tw217 tw163 tw23 tw28 tw17 tw40 tw87 tw91 tw149">
-          <view class="tw47 tw179 tw190">{{index + 1}}. {{item.title}}{{item.completed ? ' · 已完成' : ''}}</view><text class="tw99 tw173 tw191 stitch-symbol">chevron_right</text>
+          <view class="tw47 tw179 tw190">{{index + 1}}. {{item.title}}{{item.completed ? ' · 已完成' : ''}}</view>
+          <text class="tw99 tw173 tw191 stitch-symbol">chevron_right</text>
         </button>
         <view wx:if="{{!course.lessons.length}}" class="tw47 tw179 tw191">暂未发布课时{{course.sourceUrl ? '，可复制外部学习链接' : ''}}</view>
       </view>
       <button wx:if="{{course.sourceUrl}}" bindtap="copySource" class="tw106 tw217 tw163 tw17 tw23 tw28 tw190 tw49 tw183">复制外部学习链接</button>
     </view>
   </view>
-  <view wx:if="{{course}}" style="left:0;right:0;transform:none;width:auto;padding-left:16px;padding-right:16px;padding-bottom:calc(8px + env(safe-area-inset-bottom))" class="tw39 tw32 tw95 tw1 tw217 tw103 tw221 tw17 tw30 tw28 tw152 tw143 tw132"><button bindtap="start" class="tw106 tw217 tw163 tw13 tw187 tw49 tw183">{{course.lessons.length?'开始学习':course.sourceUrl?'复制学习链接':'课程筹备中'}}</button></view>
+  <view wx:if="{{course}}" style="left:0;right:0;transform:none;width:auto;padding-left:16px;padding-right:16px;padding-bottom:calc(8px + env(safe-area-inset-bottom))" class="tw39 tw32 tw95 tw1 tw217 tw103 tw221 tw17 tw30 tw28 tw152 tw143 tw132">
+    <button bindtap="start" class="tw106 tw217 tw163 tw13 tw187 tw49 tw183">{{course.lessons.length?'开始学习':course.sourceUrl?'复制学习链接':'课程筹备中'}}</button>
+  </view>
 </view>

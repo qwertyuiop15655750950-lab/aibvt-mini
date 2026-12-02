@@ -1,1 +1,42 @@
-<view class="tw109 tw217 tw103 tw115 tw16 tw40 tw42 tw129"><view class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header"><view class="tw80 tw152 tw40 tw87 tw91"><navigator class="tw215 tw80 tw0 tw84 tw87 tw92 tw190" url="/pages/mine/mine" open-type="switchTab"><text class="tw99 tw175 stitch-symbol">arrow_back_ios_new</text></navigator><view class="tw51 tw196 tw190">设置与协议</view><view class="tw215"></view></view></view><view class="tw152 tw142 tw40 tw42 tw56"><view class="tw17 tw23 tw28 tw163 tw36 tw35"><view class="tw107 tw148 tw40 tw87 tw91"><view class="tw47 tw179 tw190">账号与安全</view><text class="tw99 tw173 tw191 stitch-symbol">chevron_right</text></view><view class="tw107 tw148 tw40 tw87 tw91"><view class="tw47 tw179 tw190">手机号绑定</view><view class="tw49 tw185 tw191 tw169">{{phoneMasked}}</view></view><navigator class="tw107 tw148 tw40 tw87 tw91" url="/pages/roles/roles"><view class="tw47 tw179 tw190">身份管理</view><text class="tw99 tw173 tw191 stitch-symbol">chevron_right</text></navigator><navigator class="tw107 tw148 tw40 tw87 tw91" url="/pages/messages/messages"><view class="tw47 tw179 tw190">消息通知</view><text class="tw99 tw173 tw191 stitch-symbol">chevron_right</text></navigator></view><view class="tw17 tw23 tw28 tw163 tw36 tw35"><view class="tw107 tw148 tw40 tw87 tw91" bindtap="privacy" data-kind="privacy"><view class="tw47 tw179 tw190">隐私政策</view><text class="tw99 tw173 tw191 stitch-symbol">chevron_right</text></view><navigator class="tw107 tw148 tw40 tw87 tw91" url="/pages/platform-rules/platform-rules">平台创作规则 ›</navigator><view class="tw107 tw148 tw40 tw87 tw91" bindtap="privacy" data-kind="terms"><view class="tw47 tw179 tw190">用户服务协议</view><text class="tw99 tw173 tw191 stitch-symbol">chevron_right</text></view></view><button class="tw106 tw217 tw163 tw17 tw23 tw28 tw190 tw49 tw183" bindtap="exit">退出登录</button><view class="tw143 tw40 tw92"><button class="tw106 tw148 tw186 tw49 tw184" bindtap="destroy">注销账号</button></view></view></view>
+<view class="tw109 tw217 tw103 tw115 tw16 tw40 tw42 tw129">
+  <view class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header">
+    <view class="tw80 tw152 tw40 tw87 tw91">
+      <navigator class="tw215 tw80 tw0 tw84 tw87 tw92 tw190" url="/pages/mine/mine" open-type="switchTab"><text class="tw99 tw175 stitch-symbol">arrow_back_ios_new</text></navigator>
+      <view class="tw51 tw196 tw190">设置与协议</view>
+      <view class="tw215"></view>
+    </view>
+  </view>
+  <view class="tw152 tw142 tw40 tw42 tw56">
+    <view class="tw17 tw23 tw28 tw163 tw36 tw35">
+      <view class="tw107 tw148 tw40 tw87 tw91">
+        <view class="tw47 tw179 tw190">账号与安全</view>
+        <text class="tw99 tw173 tw191 stitch-symbol">chevron_right</text>
+      </view>
+      <view class="tw107 tw148 tw40 tw87 tw91">
+        <view class="tw47 tw179 tw190">手机号绑定</view>
+        <view class="tw49 tw185 tw191 tw169">{{phoneMasked}}</view>
+      </view>
+      <navigator class="tw107 tw148 tw40 tw87 tw91" url="/pages/roles/roles">
+        <view class="tw47 tw179 tw190">身份管理</view>
+        <text class="tw99 tw173 tw191 stitch-symbol">chevron_right</text>
+      </navigator>
+      <navigator class="tw107 tw148 tw40 tw87 tw91" url="/pages/messages/messages">
+        <view class="tw47 tw179 tw190">消息通知</view>
+        <text class="tw99 tw173 tw191 stitch-symbol">chevron_right</text>
+      </navigator>
+    </view>
+    <view class="tw17 tw23 tw28 tw163 tw36 tw35">
+      <view class="tw107 tw148 tw40 tw87 tw91" bindtap="privacy" data-kind="privacy">
+        <view class="tw47 tw179 tw190">隐私政策</view>
+        <text class="tw99 tw173 tw191 stitch-symbol">chevron_right</text>
+      </view>
+      <navigator class="tw107 tw148 tw40 tw87 tw91" url="/pages/platform-rules/platform-rules">平台创作规则 ›</navigator>
+      <view class="tw107 tw148 tw40 tw87 tw91" bindtap="privacy" data-kind="terms">
+        <view class="tw47 tw179 tw190">用户服务协议</view>
+        <text class="tw99 tw173 tw191 stitch-symbol">chevron_right</text>
+      </view>
+    </view>
+    <button class="tw106 tw217 tw163 tw17 tw23 tw28 tw190 tw49 tw183" bindtap="exit">退出登录</button>
+    <view class="tw143 tw40 tw92"><button class="tw106 tw148 tw186 tw49 tw184" bindtap="destroy">注销账号</button></view>
+  </view>
+</view>

@@ -1,16 +1,125 @@
-@import "/assets/business.wxss";
-.membership-payment .biz-head{font-size:50rpx}
-.membership-payment .biz-copy{font-size:29rpx;line-height:1.8}
-.membership-selector{display:flex;gap:18rpx;margin-top:32rpx}
-.membership-option{flex:1;min-width:0;height:120rpx;margin:0;padding:0;display:flex;align-items:center;justify-content:center;border:2rpx solid #e2e3ea;border-radius:24rpx;background:#fff;color:#747783;font-size:36rpx;font-weight:800;line-height:1.2;box-sizing:border-box}
-.membership-option::after{border:0}
-.option-blue.selected{border:3rpx solid #4a83e8;background:#edf4ff;color:#3069c8;box-shadow:0 8rpx 20rpx rgba(74,131,232,.12)}
-.option-yellow.selected{border:3rpx solid #ce9b31;background:#fff6dd;color:#956914;box-shadow:0 8rpx 20rpx rgba(206,155,49,.12)}
-.option-red.selected{border:3rpx solid #e64965;background:#fff0f3;color:#cf3150;box-shadow:0 8rpx 20rpx rgba(230,73,101,.12)}
-.membership-payment .biz-card{padding:34rpx;border-radius:30rpx;margin-top:28rpx}
-.membership-payment .biz-title{font-size:36rpx}
-.membership-payment .biz-label{font-size:30rpx}
-.membership-payment .biz-note{font-size:26rpx;line-height:1.8}
-.membership-payment .biz-step{font-size:25rpx;padding:12rpx 18rpx}
-.membership-payment .biz-btn{min-height:100rpx;font-size:31rpx;border-radius:22rpx}
-.fee-line,.total-line{display:flex;justify-content:space-between;align-items:center;gap:20rpx;font-size:28rpx;line-height:1.7}.total-line{margin-top:24rpx;padding:24rpx 0;border-top:1rpx solid #eeeef2}.total-amount{color:#e33451;font-size:42rpx;font-weight:800}.payment-agreement{height:260rpx;background:#f7f7fa;border-radius:18rpx;padding:22rpx;box-sizing:border-box;font-size:24rpx;line-height:1.8;color:#737580}.agreement-consent{display:block;margin-top:24rpx;font-size:24rpx;line-height:1.7;color:#737580}.membership-payment .wechat-pay-button{background:#07a75a}.membership-payment .wechat-pay-button[disabled]{background:#eeeef2;color:#999ba3}.payment-refresh{margin-top:20rpx!important;background:transparent!important;color:#d73753;font-size:26rpx}
+@import '/assets/business.wxss';
+.membership-payment .biz-head {
+  font-size: 50rpx;
+}
+.membership-payment .biz-copy {
+  font-size: 29rpx;
+  line-height: 1.8;
+}
+.membership-selector {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 32rpx;
+}
+.membership-option {
+  flex: 1;
+  min-width: 0;
+  height: 120rpx;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #e2e3ea;
+  border-radius: 24rpx;
+  background: #fff;
+  color: #747783;
+  font-size: 36rpx;
+  font-weight: 800;
+  line-height: 1.2;
+  box-sizing: border-box;
+}
+.membership-option::after {
+  border: 0;
+}
+.option-blue.selected {
+  border: 3rpx solid #4a83e8;
+  background: #edf4ff;
+  color: #3069c8;
+  box-shadow: 0 8rpx 20rpx rgba(74, 131, 232, 0.12);
+}
+.option-yellow.selected {
+  border: 3rpx solid #ce9b31;
+  background: #fff6dd;
+  color: #956914;
+  box-shadow: 0 8rpx 20rpx rgba(206, 155, 49, 0.12);
+}
+.option-red.selected {
+  border: 3rpx solid #e64965;
+  background: #fff0f3;
+  color: #cf3150;
+  box-shadow: 0 8rpx 20rpx rgba(230, 73, 101, 0.12);
+}
+.membership-payment .biz-card {
+  padding: 34rpx;
+  border-radius: 30rpx;
+  margin-top: 28rpx;
+}
+.membership-payment .biz-title {
+  font-size: 36rpx;
+}
+.membership-payment .biz-label {
+  font-size: 30rpx;
+}
+.membership-payment .biz-note {
+  font-size: 26rpx;
+  line-height: 1.8;
+}
+.membership-payment .biz-step {
+  font-size: 25rpx;
+  padding: 12rpx 18rpx;
+}
+.membership-payment .biz-btn {
+  min-height: 100rpx;
+  font-size: 31rpx;
+  border-radius: 22rpx;
+}
+.fee-line,
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+.total-line {
+  margin-top: 24rpx;
+  padding: 24rpx 0;
+  border-top: 1rpx solid #eeeef2;
+}
+.total-amount {
+  color: #e33451;
+  font-size: 42rpx;
+  font-weight: 800;
+}
+.payment-agreement {
+  height: 260rpx;
+  background: #f7f7fa;
+  border-radius: 18rpx;
+  padding: 22rpx;
+  box-sizing: border-box;
+  font-size: 24rpx;
+  line-height: 1.8;
+  color: #737580;
+}
+.agreement-consent {
+  display: block;
+  margin-top: 24rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #737580;
+}
+.membership-payment .wechat-pay-button {
+  background: #07a75a;
+}
+.membership-payment .wechat-pay-button[disabled] {
+  background: #eeeef2;
+  color: #999ba3;
+}
+.payment-refresh {
+  margin-top: 20rpx !important;
+  background: transparent !important;
+  color: #d73753;
+  font-size: 26rpx;
+}

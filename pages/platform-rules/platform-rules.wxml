@@ -1,1 +1,21 @@
-<view class="biz-page"><view class="biz-head">校园创作者平台规则</view><view class="biz-copy">平台面向全日制在校大学生。学习与合作应使用本人真实资料，按已发布要求完成。</view><view class="biz-card"><view class="biz-title">内容创作要求</view><view wx:for="{{rules}}" wx:key="*this" class="biz-row biz-copy">{{index+1}}. {{item}}</view></view><view class="biz-card"><view class="biz-title">课程作业与商单任务</view><view class="biz-copy">老师布置的课程作业用于学习与考核。商业合作任务按平台订单、验收及结算流程办理，两类任务分别管理。</view></view><view class="biz-card"><view class="biz-title">资料与站内合作</view><view class="biz-copy">笔记素人资料不在公开达人库展示。会员通过站内定向邀约联系达人，订单与对账由平台处理。请勿私下索取或传播个人联系方式。</view></view><view class="biz-card"><view class="biz-title">周榜与下架申请</view><view class="biz-copy">热度按点赞、评论、转发与收藏汇总；周榜资格须核实原创并保留满三十天。内容权利人可提交下架申请。</view><navigator class="biz-link" url="/pages/takedown/takedown">内容下架申请 ›</navigator></view></view>
+<view class="biz-page">
+  <view class="biz-head">校园创作者平台规则</view>
+  <view class="biz-copy">平台面向全日制在校大学生。学习与合作应使用本人真实资料，按已发布要求完成。</view>
+  <view class="biz-card">
+    <view class="biz-title">内容创作要求</view>
+    <view wx:for="{{rules}}" wx:key="*this" class="biz-row biz-copy">{{index+1}}. {{item}}</view>
+  </view>
+  <view class="biz-card">
+    <view class="biz-title">课程作业与商单任务</view>
+    <view class="biz-copy">老师布置的课程作业用于学习与考核。商业合作任务按平台订单、验收及结算流程办理，两类任务分别管理。</view>
+  </view>
+  <view class="biz-card">
+    <view class="biz-title">资料与站内合作</view>
+    <view class="biz-copy">笔记素人资料不在公开达人库展示。会员通过站内定向邀约联系达人，订单与对账由平台处理。请勿私下索取或传播个人联系方式。</view>
+  </view>
+  <view class="biz-card">
+    <view class="biz-title">周榜与下架申请</view>
+    <view class="biz-copy">热度按点赞、评论、转发与收藏汇总；周榜资格须核实原创并保留满三十天。内容权利人可提交下架申请。</view>
+    <navigator class="biz-link" url="/pages/takedown/takedown">内容下架申请 ›</navigator>
+  </view>
+</view>

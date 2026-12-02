@@ -2,10 +2,12 @@
   <view class="tw168 tw199 tw220 tw17 tw24 tw28 stitch-header">
     <view class="tw80 tw152 tw40 tw87 tw91">
       <navigator class="tw215 tw80 tw84 tw87 tw190" open-type="navigateBack" url="/pages/roles/roles">返回</navigator>
-      <view class="tw51 tw196 tw190">老师工作台</view><view class="tw215"></view>
+      <view class="tw51 tw196 tw190">老师工作台</view>
+      <view class="tw215"></view>
     </view>
   </view>
-  <view class="tw152 tw142 tw40 tw42 tw56"><navigator wx:if="{{features.trainingAdmin}}" class="tw188 tw143" url="/pages/business/business?mode=trainingAdmin">培训名单与签到 ›</navigator>
+  <view class="tw152 tw142 tw40 tw42 tw56">
+    <navigator wx:if="{{features.trainingAdmin}}" class="tw188 tw143" url="/pages/business/business?mode=trainingAdmin">培训名单与签到 ›</navigator>
     <view class="tw17 tw163 tw122 tw40 tw42 tw58">
       <view class="tw197">课程作业（无收入）</view>
       <view class="tw179 tw191">课程与课时只用于学习。</view>
@@ -17,7 +19,10 @@
       <navigator class="tw188 tw143" url="/pages/recruits/recruits" open-type="switchTab">查看招募岗位</navigator>
     </view>
     <view wx:if="{{busy}}">正在读取…</view>
-    <view wx:if="{{error}}" class="tw186">{{error}}<button bindtap="load">重试</button></view>
+    <view wx:if="{{error}}" class="tw186">
+      {{error}}
+      <button bindtap="load">重试</button>
+    </view>
     <block wx:if="{{!busy && !error}}">
       <view class="tw197">我的课程</view>
       <view wx:if="{{!courses.length}}" class="tw191">暂无课程</view>

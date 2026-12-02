@@ -1,22 +1,42 @@
 <view class="task-page">
   <view class="tabs"><button wx:for="{{tabs}}" wx:key="*this" data-index="{{index}}" bindtap="switchTab" class="tab {{tab === index ? 'active' : ''}}">{{item}}</button></view>
-  <view wx:if="{{error}}" class="task-card error">{{error}} <button size="mini" bindtap="load" disabled="{{busy}}">重试</button></view>
+  <view wx:if="{{error}}" class="task-card error">
+    {{error}}
+    <button size="mini" bindtap="load" disabled="{{busy}}">重试</button>
+  </view>
   <view wx:if="{{loading}}" class="empty">正在加载任务与结算记录…</view>
   <block wx:if="{{tab === 0}}">
     <view wx:if="{{!tasks.length && !error && !loading}}" class="empty">暂无可领任务</view>
-    <view wx:for="{{tasks}}" wx:key="id" class="task-card"><view class="task-heading">{{item.title}}</view><view class="meta">{{item.typeLabel}}</view><text selectable>{{item.instructions}}</text><view class="meta">截止：{{item.deadlineText}} · 已领 {{item.claimed}} / {{item.capacity}}</view><button size="mini" data-id="{{item.id}}" bindtap="claim" disabled="{{busy || item.claimed >= item.capacity}}">认领任务</button></view>
+    <view wx:for="{{tasks}}" wx:key="id" class="task-card">
+      <view class="task-heading">{{item.title}}</view>
+      <view class="meta">{{item.typeLabel}}</view>
+      <text selectable>{{item.instructions}}</text>
+      <view class="meta">截止：{{item.deadlineText}} · 已领 {{item.claimed}} / {{item.capacity}}</view>
+      <button size="mini" data-id="{{item.id}}" bindtap="claim" disabled="{{busy || item.claimed >= item.capacity}}">认领任务</button>
+    </view>
   </block>
   <block wx:elif="{{tab === 1}}">
     <view wx:if="{{!claims.length && !error && !loading}}" class="empty">暂无交付记录</view>
-    <view wx:for="{{claims}}" wx:key="id" class="task-card"><view class="task-heading">{{item.task.title}} · {{item.label}}</view><view wx:if="{{item.reviewNote}}" class="return-note">退回原因：{{item.reviewNote}}</view><button wx:if="{{item.status === 'CLAIMED' || item.status === 'RETURNED'}}" size="mini" data-id="{{item.id}}" bindtap="upload" disabled="{{busy}}">{{item.status === 'RETURNED' ? '重新上传截图' : '上传截图并提交'}}</button></view>
+    <view wx:for="{{claims}}" wx:key="id" class="task-card">
+      <view class="task-heading">{{item.task.title}} · {{item.label}}</view>
+      <view wx:if="{{item.reviewNote}}" class="return-note">退回原因：{{item.reviewNote}}</view>
+      <button wx:if="{{item.status === 'CLAIMED' || item.status === 'RETURNED'}}" size="mini" data-id="{{item.id}}" bindtap="upload" disabled="{{busy}}">{{item.status === 'RETURNED' ? '重新上传截图' : '上传截图并提交'}}</button>
+    </view>
   </block>
   <block wx:else>
-    <view wx:if="{{settlementError}}" class="task-card error">结算记录加载失败：{{settlementError}}<button size="mini" bindtap="load" disabled="{{busy || loading}}">重新加载</button></view>
+    <view wx:if="{{settlementError}}" class="task-card error">
+      结算记录加载失败：{{settlementError}}
+      <button size="mini" bindtap="load" disabled="{{busy || loading}}">重新加载</button>
+    </view>
     <view class="task-heading">待归集明细</view>
     <view wx:for="{{pending}}" wx:key="id" class="task-card"><view>{{item.task.title}}</view></view>
     <view wx:if="{{!pending.length && !loading && !error}}" class="empty">暂无待归集明细</view>
     <view class="task-heading section-gap">月结记录</view>
-    <view wx:for="{{settlements}}" wx:key="id" class="task-card"><view class="task-heading">{{item.month}} · {{item.statusLabel}}</view><view>共 {{item.itemCount}} 笔</view><view wx:for="{{item.items}}" wx:key="claimId" class="detail-row">{{item.claim.task.title}}</view></view>
+    <view wx:for="{{settlements}}" wx:key="id" class="task-card">
+      <view class="task-heading">{{item.month}} · {{item.statusLabel}}</view>
+      <view>共 {{item.itemCount}} 笔</view>
+      <view wx:for="{{item.items}}" wx:key="claimId" class="detail-row">{{item.claim.task.title}}</view>
+    </view>
     <view wx:if="{{!settlements.length && !settlementError && !loading}}" class="empty">暂无月结记录</view>
   </block>
 </view>
