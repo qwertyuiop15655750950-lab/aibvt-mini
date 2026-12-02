@@ -15,6 +15,13 @@ function page(file,mocks={}){let def;const dir=path.dirname(path.join(root,file)
  assert.equal(storage,0);assert.equal(network,0);
  // When a future server fails, keep form data; never invent a receipt.
  p=page('pages/training-signup/training-signup.js',{'../../utils/business':{enabled:()=>true,call:async()=>{throw Error('测试断网')}}});Object.assign(p.data,{name:'测试学生',school:'测试学校',major:'测试专业',grade:'测试年级',phone:'13800000000',xhs:'test',agreed:true});await p.submit();assert.equal(p.data.receipt,null);assert.equal(p.data.name,'测试学生');assert.equal(p.data.error,'测试断网');assert.equal(p.data.busy,false);
+ for (const received of [false,true]) {
+   const signup = page('pages/training-signup/training-signup.js', {'../../utils/business': {enabled:()=>true,call:async()=>({received})}});
+   Object.assign(signup.data,{name:'测试学生',school:'测试学校',major:'测试专业',grade:'大二',phone:'13800000000',xhs:'test',agreed:true});
+   await signup.submit();
+   assert.equal(signup.data.receipt,received?'报名已登记，待带班老师确认':null);
+   assert.equal(signup.data.phone,received?'':'13800000000');
+ }
  // Application form requires content-rule consent before its final submission.
  p=page('pages/recruit-detail/recruit-detail.js');assert.match(p.validation(4),/平台创作规则/);p.data.rulesAccepted=true;assert.equal(p.validation(4),'');
  const returns=[];wx.navigateBack=o=>{returns.push(o.delta);o.fail()};wx.switchTab=o=>returns.push(o.url);p=page('pages/member-tiers/member-tiers.js');p.goBack();assert.deepEqual(returns,[1,'/pages/mine/mine']);
