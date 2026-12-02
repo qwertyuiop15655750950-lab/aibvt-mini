@@ -12,7 +12,7 @@
     <swiper-item>
       <view class="hero-slide">
         <image class="hero-bg" src="/assets/stitch/hero-campus.jpg" mode="aspectFill"></image>
-        <view class="hero-scrim"></view>
+        <view class="hero-scrim" style="width: 687rpx; height: 500rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx"></view>
         <view class="hero-content">
           <view class="hero-kicker">红薯达人 · 校园成长计划</view>
           <view class="h1">

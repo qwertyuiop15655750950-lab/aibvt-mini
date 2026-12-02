@@ -142,3 +142,13 @@ page {
   line-height: 1.6;
   color: #858790;
 }
+.biz-city-hit {
+  display: inline-block;
+  margin: 10rpx 10rpx 0 0;
+  padding: 8rpx 18rpx;
+  border: 1rpx solid #f0c3cf;
+  border-radius: 999rpx;
+  color: #c02045;
+  background: #fff6f8;
+  font-size: 23rpx;
+}

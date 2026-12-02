@@ -37,7 +37,9 @@
     <view class="inputs">
       <text class="stitch-symbol">search</text>
       <input class="name-input" value="{{query}}" bindinput="onSearch" placeholder="搜达人名称" confirm-type="search" />
-      <input class="city-input" value="{{city}}" bindinput="onCity" placeholder="城市" confirm-type="search" />
+      <picker class="city-pick" mode="selector" range="{{cityOptions}}" value="{{cityIndex}}" bindchange="pickCity" disabled="{{!cityOptions.length}}">
+        <view class="city-input {{city?'selected':''}}">{{city || '城市 ⌄'}}</view>
+      </picker>
     </view>
     <view class="filters">
       <picker range="{{platforms}}" value="{{platformIndex}}" data-key="platformIndex" bindchange="pickFilter">

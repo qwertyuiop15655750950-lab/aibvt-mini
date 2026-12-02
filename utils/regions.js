@@ -5741,4 +5741,37 @@ const CITY_INDEX = {
   澳门: { p: '澳门', d: [] },
 }
 const ALL = Object.keys(CITY_INDEX)
-module.exports = { PROVINCES, HOT, CITY_INDEX, ALL }
+// 区县重名（如朝阳区 / 朝阳县、承德市 / 承德县）时，选择面板用“省 - 市 - 区县”ID 消除歧义。
+// 判断口径与 utils/region.js 的去后缀写法一致；覆盖全部 343 个市的每个区县，未重名的区县沿用原名。
+const NORMALIZE = /(?:壮族|回族|维吾尔|特别)|(?:省|市|自治区|自治州|地区|盟|街道|镇|乡|区|县)$/g
+const normalName = (v) =>
+  String(v == null ? '' : v)
+    .replace(/^[\s\u3000]+|[\s\u3000]+$/g, '')
+    .replace(NORMALIZE, '')
+const CITY_KEYS = []
+Object.keys(CITY_INDEX).forEach((city) => {
+  if (city !== city.split('-')[0] && city.indexOf('-') < 0) return
+  CITY_KEYS.push(city)
+})
+const ALL_DISTRICTS = []
+Object.keys(CITY_INDEX).forEach((city) => {
+  if (city.indexOf('-') >= 0) return
+  CITY_INDEX[city].d.forEach((d) => {
+    if (d !== city) ALL_DISTRICTS.push({ city, p: CITY_INDEX[city].p, d })
+  })
+})
+const COUNT = Object.create(null)
+ALL_DISTRICTS.forEach((x) => {
+  const key = normalName(x.d)
+  COUNT[key] = (COUNT[key] || 0) + 1
+})
+const DISTRICT_IDS = {}
+const DISTRICT_NAMES = {}
+ALL_DISTRICTS.forEach((x) => {
+  if (COUNT[normalName(x.d)] < 2 && COUNT[normalName(x.city)] !== 1) return
+  const id = x.p + '-' + x.city + '-' + x.d
+  DISTRICT_IDS[x.city + '|' + x.d] = id
+  DISTRICT_NAMES[id] = x.p === x.city ? x.p + '市 · ' + x.d : x.p + ' ' + x.city + ' · ' + x.d
+})
+module.exports = { PROVINCES, HOT, CITY_INDEX, ALL, DISTRICT_IDS, DISTRICT_NAMES }
+

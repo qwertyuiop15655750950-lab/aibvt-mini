@@ -11,7 +11,10 @@
     <view class="biz-label">学校</view>
     <input class="biz-input" value="{{form.school}}" data-key="school" bindinput="input" maxlength="80" placeholder="全日制就读学校" />
     <view class="biz-label">城市</view>
-    <input class="biz-input" value="{{form.city}}" data-key="city" bindinput="input" maxlength="80" placeholder="所在城市" />
+    <input class="biz-input" value="{{form.city}}" data-key="city" bindinput="input" maxlength="80" placeholder="从下列省 / 市 / 区县中搜索选择" />
+    <view wx:if="{{cityHits.length}}" class="biz-note">
+      <view wx:for="{{cityHits}}" wx:key="value" class="biz-city-hit" data-key="city" data-value="{{item.value}}" bindtap="pickCity">{{item.label}}</view>
+    </view>
     <view class="biz-label">内容赛道</view>
     <input class="biz-input" value="{{form.track}}" data-key="track" bindinput="input" maxlength="30" placeholder="美业、美妆、旅游或生活" />
     <view class="biz-label">账号名称</view>

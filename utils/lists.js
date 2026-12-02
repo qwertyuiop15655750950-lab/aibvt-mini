@@ -1,5 +1,6 @@
 const PAGE_SIZE = 50
 const { request } = require('./request')
+const region = require('./region')
 const tracks = ['meiye', 'meizhuang', 'lvyou', 'shenghuo']
 const trackNames = ['美业', '美妆', '旅游', '生活']
 const platforms = ['douyin', 'xiaohongshu', 'shipinhao']
@@ -54,7 +55,18 @@ function publicInfluencer(r) {
 }
 const KINDS = ['live', 'camera', 'note']
 
+// 结构化地区字段（省 / 市 / 区县 / 街道）；旧数据只有城市文本。
+function regionOf(r) {
+  return {
+    province: safe(r.province) || '',
+    city: safe(r.city) || '',
+    district: safe(r.district) || '',
+    street: safe(r.street) || '',
+  }
+}
+
 function display(kind, r) {
+  const reg = regionOf(r)
   const item = {
     id: r.id,
     kind,
@@ -64,6 +76,8 @@ function display(kind, r) {
     platform: platformNames[platforms.indexOf(r.platform)] || '',
     track: trackNames[tracks.indexOf(r.track)] || '',
     city: safe(r.city || r.location) || '',
+    region: reg,
+    placeText: region.place(reg.province, reg.city || r.location, reg.district, reg.street),
     detail: safe(r.content || r.requirements || ''),
   }
   if (kind === 'hot-notes') {
@@ -96,7 +110,7 @@ function display(kind, r) {
     item.metaText = [
       item.track,
       item.followerText !== '未公开' ? '粉丝 ' + item.followerText : '',
-      item.city,
+      item.placeText,
     ]
       .filter(Boolean)
       .join(' · ')
