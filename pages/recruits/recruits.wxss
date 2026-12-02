@@ -860,3 +860,94 @@ button::after {
   vertical-align: top;
   white-space: nowrap;
 }
+
+.opportunity-directory {
+  padding: 20rpx 28rpx 48rpx;
+}
+.opportunity-tabs {
+  display: flex;
+  border-bottom: 2rpx solid #e9e8ed;
+}
+.opportunity-tab {
+  flex: 1;
+  margin: 0;
+  padding: 0 0 18rpx;
+  background: transparent;
+  border-radius: 0;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.8;
+  color: #62606a;
+  border-bottom: 5rpx solid transparent;
+}
+.opportunity-tab.is-current {
+  color: #c02045;
+  border-bottom-color: #e63258;
+}
+.opportunity-filters {
+  display: flex;
+  margin: 20rpx 0 26rpx;
+  background: white;
+  border-radius: 20rpx;
+}
+.opportunity-filters picker {
+  flex: 1;
+  min-width: 0;
+}
+.opportunity-filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 20rpx 8rpx;
+  font-size: 25rpx;
+}
+.opportunity-filter text:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.opportunity-filter.is-selected,
+.opportunity-action {
+  color: #c02045;
+}
+.opportunity-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+  font-size: 33rpx;
+  font-weight: 700;
+}
+.opportunity-state {
+  padding: 48rpx 20rpx;
+  text-align: center;
+  background: #fff;
+  border-radius: 22rpx;
+  color: #625f67;
+  font-size: 26rpx;
+}
+.opportunity-state-icon {
+  display: block;
+  margin-bottom: 12rpx;
+  color: #a52748;
+  font-size: 42rpx;
+}
+.opportunity-action {
+  background: transparent;
+  font-size: 23rpx;
+}
+.opportunity-action::after,
+.opportunity-tab::after {
+  border: 0;
+}
+.opportunity-results .recruit-card,
+.opportunity-results .job-card {
+  margin: 0 0 16rpx;
+  background: #fff;
+  border-radius: 22rpx;
+}
+
+.opportunity-results .job-card .rc-apply {
+  margin-top: 16rpx;
+}

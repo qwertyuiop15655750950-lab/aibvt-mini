@@ -1,54 +1,55 @@
-<view>
-  <view class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header">
-    <view class="tw80 tw152 tw40 tw87 tw92"><view class="tw51 tw196 tw190">红薯商书院</view></view>
-  </view>
-
-  <view class="page-hero">
-    <view class="h1">培训课程</view>
-    <view class="p">
-      <text class="sub-line">从入门到进阶，系统学习内容创作。</text>
-      <text class="sub-line">全日制在校学生与老师免费。</text>
+<view class="course-directory">
+  <view class="course-banner">
+    <image src="/assets/stitch/cover-desk.jpg" mode="aspectFill" />
+    <view class="course-banner-shade"></view>
+    <view class="course-banner-copy">
+      <view class="course-banner-title">内容创作课程</view>
+      <text>全日制在校学生与老师免费</text>
     </view>
   </view>
-
-  <view style="margin:28rpx 40rpx 0" class="search-box">
-    <text class="stitch-symbol" style="color:#9a9a9a">search</text>
-    <input value="{{query}}" bindinput="onSearch" placeholder="搜索课程名称、分类或讲师" />
-  </view>
-
-  <view class="chips">
-    <button class="chip {{activeId===''?'active':''}}" bindtap="pickCat" data-id="">全部课程</button>
-    <button wx:for="{{cats}}" wx:key="id" class="chip {{activeId===item.id?'active':''}}" bindtap="pickCat" data-id="{{item.id}}">{{item.name}}</button>
-  </view>
-  <view class="chips" style="margin-top:16rpx">
-    <button wx:for="{{levels}}" wx:key="*this" class="chip {{level===item?'active':''}}" bindtap="pickLevel" data-level="{{item}}">{{item}}</button>
-  </view>
-
-  <view style="padding:28rpx 40rpx 80rpx">
-    <view wx:if="{{loading}}" style="padding:8rpx 0">
-      <view class="skel"></view>
-      <view class="skel"></view>
-      <view class="skel sm"></view>
+  <view class="course-tools">
+    <view class="course-search">
+      <text class="stitch-symbol">search</text>
+      <input value="{{query}}" bindinput="onSearch" placeholder="搜索课程、分类或讲师" confirm-type="search" />
     </view>
-    <view wx:elif="{{error}}" class="empty" style="text-align:center">
-      {{error}}
-      <button bindtap="retry">重新加载</button>
-    </view>
-    <view wx:elif="{{!visibleItems.length}}" class="empty" style="text-align:center">当前筛选暂无已发布课程</view>
-    <view wx:else>
-      <navigator wx:for="{{visibleItems}}" wx:key="id" class="lesson" hover-class="card-press" url="/pages/course-detail/course-detail?id={{item.id}}">
-        <view class="thumb">
-          <image wx:if="{{item.coverUrl}}" class="thumb-img" src="{{item.coverUrl}}" mode="aspectFill"></image>
-          <view wx:else class="play"><text class="stitch-symbol">play_arrow</text></view>
+    <view class="course-filters">
+      <picker range="{{categoryOptions}}" range-key="name" value="{{categoryIndex}}" bindchange="pickCat">
+        <view class="course-filter {{activeId?'is-selected':''}}">
+          <text>{{categoryOptions[categoryIndex].name}}</text>
+          <text>⌄</text>
         </view>
-        <view class="lesson-body">
-          <view class="h2">{{item.title}}</view>
-          <view class="p">{{item.categoryName}}{{item.teacher ? ' · ' + item.teacher : ''}}</view>
-          <view wx:if="{{item.summary}}" class="p" style="display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden">{{item.summary}}</view>
+      </picker>
+      <picker range="{{levels}}" value="{{levelIndex}}" bindchange="pickLevel">
+        <view class="course-filter {{levelIndex?'is-selected':''}}">
+          <text>{{level}}</text>
+          <text>⌄</text>
         </view>
-        <view class="ext">{{item.diff}}</view>
-      </navigator>
-      <button wx:if="{{more}}" bindtap="next" class="btn-line">加载更多</button>
+      </picker>
     </view>
   </view>
+  <view class="course-heading">课程列表</view>
+  <view wx:if="{{loading && !visibleItems.length}}" class="course-state">正在加载课程…</view>
+  <view wx:elif="{{error}}" class="course-state">
+    {{error}}
+    <button class="course-action" bindtap="retry">重新加载</button>
+  </view>
+  <view wx:elif="{{!visibleItems.length}}" class="course-state">
+    {{query || activeId || levelIndex ? '没有找到匹配的课程' : '暂无已发布课程'}}
+    <button wx:if="{{query || activeId || levelIndex}}" class="course-action" bindtap="clearFilters">清除筛选</button>
+  </view>
+  <block wx:else>
+    <navigator wx:for="{{visibleItems}}" wx:key="id" class="course-list-card" hover-class="card-press" url="/pages/course-detail/course-detail?id={{item.id}}">
+      <view class="course-list-cover">
+        <image wx:if="{{item.coverUrl}}" src="{{item.coverUrl}}" mode="aspectFill" />
+        <text wx:else class="stitch-symbol">play_arrow</text>
+      </view>
+      <view class="course-list-body">
+        <view class="course-list-title">{{item.title}}</view>
+        <view class="course-list-meta">{{item.categoryName}}{{item.teacher ? ' · ' + item.teacher : ''}}</view>
+        <view wx:if="{{item.summary}}" class="course-list-summary">{{item.summary}}</view>
+      </view>
+      <text wx:if="{{item.diff}}" class="course-list-level">{{item.diff}}</text>
+    </navigator>
+    <button wx:if="{{more}}" loading="{{loading}}" disabled="{{loading}}" bindtap="next" class="course-action">加载更多</button>
+  </block>
 </view>

@@ -1,44 +1,59 @@
-<view>
-  <view class="tw168 tw199 tw220 tw17 tw24 tw28 tw141 stitch-header">
-    <view class="tw80 tw152 tw40 tw87 tw92"><view class="tw51 tw196 tw190">招募岗位</view></view>
+<view class="opportunity-directory">
+  <view class="opportunity-tabs">
+    <button bindtap="tab" data-kind="recruits" class="opportunity-tab {{kind==='recruits'?'is-current':''}}">达人招募</button>
+    <button bindtap="tab" data-kind="jobs" class="opportunity-tab {{kind==='jobs'?'is-current':''}}">校园岗位</button>
   </view>
-
-  <view style="padding:28rpx 32rpx 0">
-    <view class="seg">
-      <button bindtap="tab" data-kind="recruits" class="seg-btn {{kind==='recruits'?'active':''}}">达人招募</button>
-      <button bindtap="tab" data-kind="jobs" class="seg-btn {{kind==='jobs'?'active':''}}">校园岗位</button>
-    </view>
+  <view class="opportunity-filters {{kind==='jobs'?'is-compact':''}}">
+    <picker mode="multiSelector" bindchange="chooseCityMulti" bindcolumnchange="onCityColumnChange" range="{{cityMultiRange}}" value="{{cityMultiIndex}}">
+      <view class="opportunity-filter {{filterIndexes.city?'is-selected':''}}">
+        <text>{{filterIndexes.city?cityLabel:'城市'}}</text>
+        <text>⌄</text>
+      </view>
+    </picker>
+    <picker bindchange="chooseFilter" data-key="type" range="{{filterOptions.type}}" value="{{filterIndexes.type}}">
+      <view class="opportunity-filter {{filterIndexes.type?'is-selected':''}}">
+        <text>{{typeLabel}}</text>
+        <text>⌄</text>
+      </view>
+    </picker>
+    <picker wx:if="{{kind==='recruits'}}" bindchange="chooseFilter" data-key="track" range="{{filterOptions.track}}" value="{{filterIndexes.track}}">
+      <view class="opportunity-filter {{filterIndexes.track?'is-selected':''}}">
+        <text>{{trackLabel}}</text>
+        <text>⌄</text>
+      </view>
+    </picker>
+    <picker wx:if="{{kind==='recruits'}}" bindchange="chooseFilter" data-key="status" range="{{filterOptions.status}}" value="{{filterIndexes.status}}">
+      <view class="opportunity-filter {{filterIndexes.status?'is-selected':''}}">
+        <text>{{filterIndexes.status?statusLabel:'状态'}}</text>
+        <text>⌄</text>
+      </view>
+    </picker>
   </view>
-
-  <scroll-view class="chips" scroll-x="true" enable-flex="true" show-scrollbar="false" style="flex-wrap:nowrap">
-    <button bindtap="resetFilters" class="chip">最新发布</button>
-    <picker bindchange="chooseFilter" data-key="city" range="{{filterOptions.city}}" value="{{filterIndexes.city}}"><view class="chip">城市：{{cityLabel}}</view></picker>
-    <picker bindchange="chooseFilter" data-key="type" range="{{filterOptions.type}}" value="{{filterIndexes.type}}"><view class="chip">{{typeLabel}}</view></picker>
-    <picker bindchange="chooseFilter" data-key="track" range="{{filterOptions.track}}" value="{{filterIndexes.track}}"><view class="chip">{{trackLabel}}</view></picker>
-    <picker bindchange="chooseFilter" data-key="status" range="{{filterOptions.status}}" value="{{filterIndexes.status}}"><view class="chip">状态：{{statusLabel}}</view></picker>
-  </scroll-view>
-
-  <view style="padding:8rpx 40rpx 80rpx">
-    <view wx:if="{{loading}}" style="padding:8rpx 40rpx">
-      <view class="skel"></view>
-      <view class="skel"></view>
-    </view>
-    <view wx:elif="{{error}}" class="empty" style="text-align:center">
+  <view class="opportunity-heading">
+    <text>{{kind==='recruits'?'招募列表':'岗位列表'}}</text>
+    <button wx:if="{{filterIndexes.city || filterIndexes.type || filterIndexes.track || filterIndexes.status}}" class="opportunity-action" bindtap="resetFilters">清除筛选</button>
+  </view>
+  <view class="opportunity-results">
+    <view wx:if="{{loading}}" class="opportunity-state">正在加载…</view>
+    <view wx:elif="{{error}}" class="opportunity-state">
       {{error}}
-      <button bindtap="retry">重新加载</button>
+      <button class="opportunity-action" bindtap="retry">重新加载</button>
     </view>
-    <view wx:elif="{{!visibleItems.length}}" class="empty" style="text-align:center">已加载内容无匹配结果</view>
+    <view wx:elif="{{!visibleItems.length}}" class="opportunity-state">
+      <view class="opportunity-state-icon stitch-symbol">search</view>
+      <view>{{items.length ? '没有找到匹配的结果' : kind==='recruits' ? '暂无发布的招募' : '暂无发布的岗位'}}</view>
+    </view>
     <block wx:else>
       <block wx:for="{{visibleItems}}" wx:key="id">
-        <view wx:if="{{kind==='recruits'}}" class="recruit-card" hover-class="card-press" style="margin:20rpx 0 0">
+        <view wx:if="{{kind==='recruits'}}" class="recruit-card" hover-class="card-press">
           <view style="display:flex;align-items:flex-start;gap:16rpx">
             <view class="rc-title" style="flex:1;min-width:0">{{item.title}}</view>
             <text class="rc-status {{item.statusClass}}">{{item.statusLabel || item.status || '招聘中'}}</text>
           </view>
           <view class="rc-meta">
-            <view wx:if="{{item.city}}">
+            <view wx:if="{{item.placeText}}">
               <text class="k">城市</text>
-              <text class="v">{{item.city}}</text>
+              <text class="v">{{item.placeText}}</text>
             </view>
             <view wx:if="{{item.dateText}}">
               <text class="k">时间</text>
@@ -79,7 +94,7 @@
           </view>
         </view>
 
-        <view wx:else class="job-card" hover-class="card-press" style="margin-top:20rpx">
+        <view wx:else class="job-card" hover-class="card-press">
           <view class="job-top">
             <view class="h3">{{item.title}}</view>
             <view class="job-pay" wx:if="{{item.payHourly || item.payMonthly}}">
@@ -89,7 +104,7 @@
           </view>
           <view class="p">{{item.catLabel}}{{item.location ? ' · ' + item.location : ''}}{{item.headcount ? ' · 招 ' + item.headcount + ' 人' : ''}}{{item.experience ? ' · ' + item.experience : ''}}</view>
           <view wx:if="{{item.detail}}" class="p" style="margin-top:8rpx">{{item.detail}}</view>
-          <button bindtap="detail" data-i="{{index}}" class="rc-apply" hover-class="btn-press" style="margin-top:20rpx">查看详情</button>
+          <button bindtap="detail" data-i="{{index}}" class="rc-apply" hover-class="btn-press">查看详情</button>
         </view>
       </block>
     </block>

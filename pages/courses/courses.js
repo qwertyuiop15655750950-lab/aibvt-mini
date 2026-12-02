@@ -1,18 +1,21 @@
 const { request, assetUrl } = require('../../utils/request')
+const ALL_CATEGORIES = { id: '', name: '全部分类' }
 const DIFF = { beginner: '新手', intermediate: '进阶', advanced: '高阶' }
 
 Page({
   data: {
     visibleItems: [],
-    cats: [],
-    levels: ['全部', '新手', '进阶', '高阶'],
+    categoryOptions: [ALL_CATEGORIES],
+    categoryIndex: 0,
+    levelIndex: 0,
+    levels: ['全部难度', '新手', '进阶', '高阶'],
     activeId: '',
     page: 1,
     more: false,
     loading: false,
     error: '',
     query: '',
-    level: '全部',
+    level: '全部难度',
   },
   onLoad(q) {
     this._alive = true
@@ -64,7 +67,10 @@ Page({
         page: result.page,
         more: result.page * result.pageSize < result.total,
         visibleItems: page === 1 ? items : this.data.visibleItems.concat(items),
-        cats: result.categories,
+        categoryOptions: [ALL_CATEGORIES, ...result.categories],
+        categoryIndex: activeId
+          ? result.categories.findIndex((category) => category.id === activeId) + 1
+          : 0,
       })
     } catch (error) {
       if (this._alive && run === this.run)
@@ -77,7 +83,20 @@ Page({
     }
   },
   pickCat(e) {
-    this.setData({ activeId: e.currentTarget.dataset.id || '' })
+    const categoryIndex = Number(e.detail.value)
+    const category = this.data.categoryOptions[categoryIndex]
+    if (!category) return
+    this.setData({ activeId: category.id, categoryIndex })
+    return this.retry()
+  },
+  clearFilters() {
+    this.setData({
+      activeId: '',
+      categoryIndex: 0,
+      query: '',
+      level: this.data.levels[0],
+      levelIndex: 0,
+    })
     return this.retry()
   },
   retry() {
@@ -91,7 +110,8 @@ Page({
     return this.retry()
   },
   pickLevel(e) {
-    this.setData({ level: e.currentTarget.dataset.level })
+    const levelIndex = Number(e.detail.value)
+    this.setData({ level: this.data.levels[levelIndex], levelIndex })
     return this.retry()
   },
 })
