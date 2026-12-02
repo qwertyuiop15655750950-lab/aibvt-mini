@@ -16,11 +16,17 @@
 
 ## 交接前一键检查
 
-```powershell
-npm run check:mini-api
-npx vitest run tests/miniprogram.test.ts tests/miniprogram-recruits-ui.test.ts tests/admin.test.ts
-npx tsc --noEmit
-npm run build
+在小程序仓库执行前端回归测试。
+
+```sh
+node --test tests/*.cjs
+```
+
+在后端仓库验收本机服务（端口与实际启动配置一致）。
+
+```sh
+AIBVT_MINI_API_BASE=http://127.0.0.1:35462 npm run check:mini-api
+AIBVT_MINI_API_BASE=http://127.0.0.1:35462 node scripts/checkAllApi.mjs
 ```
 
 小程序 API 基址由 `utils/config.js` 的 `baseURL` 唯一决定，当前是 `https://xhskol.com`。微信公众平台应在同一 AppID 的 `request`、`uploadFile`、`downloadFile` 三栏登记该域名。不要将 Web 地址当作 API 的回退地址。
